@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here.
 Format: Keep a Changelog. Versioning: Semantic Versioning.
+## [1.0.8] - 2026-12-05
+
+### Fixed
+- Update module modernc.org/sqlite to v1.63.0 (#139) (deps)
+- Update module github.com/pressly/goose/v3 to v3.30.2 (#143) (deps)
+- Update module github.com/go-sql-driver/mysql to v1.11.0 (#147) (deps)
+- Bump cross-spawn to 7.1.2 and minimatch to 11.0.10 (#155) (deps)
+- Update module modernc.org/sqlite to v1.64.0 (#151) (deps)
+- Update ffmpeg apk package to v8.1.4-r0 (#148) (deps)
 ## [1.0.7] - 2026-11-24
 
 ### Fixed

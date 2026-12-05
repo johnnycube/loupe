@@ -51,7 +51,7 @@ FROM python:3.15.2-alpine3.24@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9
 # file: keep the `ARG GALLERY_DL_VERSION=` and `ffmpeg=` forms.
 # renovate: datasource=pypi depName=gallery-dl
 ARG GALLERY_DL_VERSION=1.32.21
-RUN apk add --no-cache ffmpeg=8.1.3-r0 ca-certificates=20261020-r0 \
+RUN apk add --no-cache ffmpeg=8.1.4-r0 ca-certificates=20261020-r0 \
     && pip install --no-cache-dir "gallery-dl==${GALLERY_DL_VERSION}" \
     && adduser -D -h /app loupe
 WORKDIR /app

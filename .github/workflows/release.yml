@@ -107,7 +107,7 @@ jobs:
       id-token: write  # gitsign: keyless signature of the commit and tag
     env:
       # renovate: datasource=go depName=github.com/sigstore/gitsign
-      GITSIGN_VERSION: v0.18.0
+      GITSIGN_VERSION: v0.18.1
       # renovate: datasource=pypi depName=git-cliff
       GIT_CLIFF_VERSION: 2.14.2
     steps:

@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 Format: Keep a Changelog. Versioning: Semantic Versioning.
+## [1.0.9] - 2026-12-08
+
+### Fixed
+- Update dependency gallery-dl to v1.32.22 (#161) (deps)
 ## [1.0.8] - 2026-12-05
 
 ### Fixed

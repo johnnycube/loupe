@@ -17,7 +17,7 @@ COVER_MIN ?= 30
 # Pinned tool versions, installed by `make tools`. Renovate bumps them through
 # the `# renovate:` annotations (customManagers:makefileVersions).
 # renovate: datasource=go depName=github.com/golangci/golangci-lint/v2
-GOLANGCI_VERSION ?= v2.15.0
+GOLANGCI_VERSION ?= v2.16.0
 # renovate: datasource=go depName=golang.org/x/vuln
 GOVULNCHECK_VERSION ?= v1.10.0
 # renovate: datasource=go depName=github.com/zricethezav/gitleaks/v8

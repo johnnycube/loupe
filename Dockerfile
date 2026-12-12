@@ -8,7 +8,7 @@
 # Base images are pinned to an explicit version AND digest for reproducible
 # builds: the version tag documents what we run, the digest enforces it. Bump
 # both together when updating.
-FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS frontend
+FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS frontend
 WORKDIR /app/frontend
 # Install deps from the lockfile first so this layer caches across UI edits.
 COPY frontend/package.json frontend/package-lock.json ./

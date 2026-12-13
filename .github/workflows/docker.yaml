@@ -1,6 +1,6 @@
 # CI for Loupe. Two stages:
-#   1. test  — gofmt + vet + race-tested Go suite. Runs on every push, PR and
-#              dispatch. (The full lint/audit/coverage gate is check.yml.)
+#   1. check — check.yml (`make check`) on main, release tags and dispatch. On a
+#              pull request check.yml runs by itself, so this workflow only builds.
 #   2. build — builds the production image to validate the Dockerfile, frontend
 #              build and Go compile. Pushes to GitHub Container Registry (ghcr.io)
 #              ONLY on the default branch (main) or a release tag (v*); PRs and
@@ -40,46 +40,15 @@ env:
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
-  # Full test pass — gates the build job via `needs`. Runs for every trigger,
-  # so pull requests are properly checked before anything is built or pushed.
-  test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: go.mod
-          # zizmor: ignore[cache-poisoning] -- this cache never reaches the image; the build job compiles inside Docker
-          cache: true # cache the module + build cache (pgx/mysql/sqlite deps)
-
-      # Fail fast on unformatted code — `gofmt -l` lists offending files, so a
-      # non-empty result means the tree isn't `gofmt`-clean.
-      - name: gofmt
-        run: |
-          unformatted=$(gofmt -l .)
-          if [ -n "$unformatted" ]; then
-            echo "These files are not gofmt-clean:"; echo "$unformatted"
-            exit 1
-          fi
-
-      - name: go vet
-        run: go vet ./...
-
-      # Run the whole suite with the race detector. -shuffle=on surfaces hidden
-      # inter-test ordering dependencies; -count=1 disables the test result cache
-      # so every push actually executes the tests; coverage is written for the
-      # whole module. (Race needs a C toolchain on the runner.)
-      - name: go test (race detector)
-        run: go test -race -shuffle=on -count=1 -coverprofile=coverage.out ./...
+  # Gate: nothing is published unless the full check passes.
+  check:
+    if: github.event_name != 'pull_request'
+    uses: ./.github/workflows/check.yml # zizmor: ignore[self-repository] -- the documented relative form
 
   build:
-    needs: test
+    needs: check
+    # check is skipped on pull requests; everywhere else it has to be green.
+    if: ${{ !cancelled() && (github.event_name == 'pull_request' || needs.check.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

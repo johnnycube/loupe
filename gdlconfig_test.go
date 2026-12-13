@@ -304,6 +304,114 @@ func TestConfigFileOutsideFolderRefused(t *testing.T) {
 	}
 }
 
+func TestSourceURLMustBeHTTP(t *testing.T) {
+	ran := filepath.Join(t.TempDir(), "ran")
+	fake := filepath.Join(t.TempDir(), "gdl")
+	if err := os.WriteFile(fake, []byte("#!/bin/sh\ntouch '"+ran+"'\n"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	old := cfg.GDL
+	cfg.GDL = fake
+	defer func() { cfg.GDL = old }()
+
+	for _, u := range []string{
+		"--version", "-v", "http", "https:", "httpfoo", "http-x://h/", "http:relative", "http://", "https:///x",
+		"file:///etc/passwd", "ytdl:http://x/", "http://a\n--version",
+		"http://www.pinterest.com.evil.example/a/b/", "https://pinterest.evil.example/a/b/", "http://WWW.Pinterest.zz:80/a/b/",
+		"http://u@www.pinterest.com.evil.example/a/b/",
+		// The end of the host is not the same for everybody.
+		"http://h.example#.reactor.cc/tag/x", "http://h.example?.reactor.cc/tag/x", "http://h.example\\.reactor.cc/tag/x",
+		"http://h.example#", "http://h.example?a=b", "http://h.example:80@reactor.cc/tag/x", "http://u:p@reactor.cc/tag/x",
+		"http://h.example;.reactor.cc/tag/x", "http://h.example%23.reactor.cc/tag/x", "http://h.example\t.reactor.cc/tag/x",
+		"http://h.example/a\\b", "http://h.example/a\nb", "http://h.example:/", "http://h.example:x/", "http://[::1]/",
+		"http://h..example/", "http://.example/", "http://h.example./", "http://a_b.pinterest.com.evil.example/",
+		"http://pinterest\u3002com/a/b/", "http://p\uff49nterest.com/a/b/", "http://\u212aemono.cr/", "http\u017f://h.example/", "http://b\u00fccher.example/",
+	} {
+		newStore()
+		addSource("A", "Alpha", "http://a/")
+		if rr := postTo(t, handleSources, map[string]string{"url": u}); rr.Code != 400 {
+			t.Errorf("new source %q: want 400, got %d", u, rr.Code)
+		}
+		if rr := postTo(t, handleSourceUpdate, map[string]string{"id": "A", "url": u}); rr.Code != 400 || getSource("A").URL != "http://a/" {
+			t.Errorf("update to %q: want 400 and no change, got %d %q", u, rr.Code, getSource("A").URL)
+		}
+		// Already stored, or imported.
+		addSource("B", "Beta", u)
+		pollSourceSnapshot("B", u, "Beta", "", "", "")
+		pollSourceFull("B", u, "Beta", "", "", "")
+		if getSource("B").LastError == "" {
+			t.Errorf("stored %q: no error at the source", u)
+		}
+		if _, err := os.Stat(ran); err == nil {
+			t.Fatalf("stored %q reached gallery-dl", u)
+		}
+	}
+	for _, u := range []string{
+		"HTTPS://x.example/a b?c=d#e", "http://nas:8080/x", "http://nas_1:8080/x", "http://192.0.2.1/x", "https://x.example", "https://xn--bcher-kva.example/", "https://www.pinterest.com/a/b/", "https://de.pinterest.com/a/b/", "https://pinterest.co.uk/a/b/",
+		"https://x.example/pinterest.zz/",
+	} {
+		newStore()
+		if rr := postTo(t, handleSources, map[string]string{"url": u}); rr.Code != 200 {
+			t.Errorf("ordinary address %q refused: %d %s", u, rr.Code, rr.Body.String())
+		}
+	}
+}
+
+// The text gallery-dl gets is put together from what was checked.
+func TestSourceURLIsRewritten(t *testing.T) {
+	got := filepath.Join(t.TempDir(), "args")
+	fake := filepath.Join(t.TempDir(), "gdl")
+	if err := os.WriteFile(fake, []byte("#!/bin/sh\nfor a; do :; done\nprintf %s \"$a\" >'"+got+"'\n"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	old := cfg.GDL
+	cfg.GDL = fake
+	defer func() { cfg.GDL = old }()
+	for in, want := range map[string]string{
+		"HTTPS://WWW.X.Example/A b?c=ü&d=%C3%BC#e\"": "https://www.x.example/A%20b?c=%C3%BC&d=%C3%BC#e%22",
+		"http://NAS:8080/a%2Fb/../c?x[]=1|2":         "http://nas:8080/a%2Fb/../c?x[]=1|2",
+		"https://x.example":                          "https://x.example",
+	} {
+		for what, poll := range map[string]func(){
+			"poll": func() { pollSourceSnapshot("A", in, "Alpha", "", "", "") },
+			"scan": func() { pollSourceFull("A", in, "Alpha", "", "", "") },
+		} {
+			newStore()
+			addSource("A", "Alpha", in)
+			poll()
+			if b, _ := os.ReadFile(got); string(b) != want {
+				t.Errorf("%s of %q: gallery-dl got %q, want %q", what, in, b, want)
+			}
+		}
+		if again, msg := checkedSourceURL(want); again != want || msg != "" {
+			t.Errorf("%q becomes %q (%s) the second time", want, again, msg)
+		}
+	}
+}
+
+func TestSiteNames(t *testing.T) {
+	for host, ok := range map[string]bool{
+		"bunkr.cr": true, "app.bunkr.si": true, "bunkrr.su": true, "bunkrrrr.cr": false, "bunkrr.cr": false, "bunkr.org": false, "bunkr.example": false,
+		"xhamster.com": true, "de.xhamster.desi": true, "xhamster.porncache.net": true, "xhamster9.com": false, "x.xhamster2.one": false,
+		"www.hiperdex.com": true, "hiperdex9.com": false, "hipertoon.com": false, "1sthiperdex.com": false, "hiperdex.top": false,
+		"mangapark.net": true, "mpark.to": true, "comicpark.com": false, "mangapark.example": false,
+		"fapreactor.com": true, "fapreactor-com": false, "www.fapreactorxcom": false, "fapreactor": false,
+		"imgdrive.net": true, "imgdrive.com": false, "www.pinterest.com": true, "pinterest.example": false,
+		"pinterest.com.example": false, "notpinterest.example": true, "anime.reactor.cc": true,
+	} {
+		if _, msg := checkedSourceURL("https://" + host + "/a/x"); (msg == "") != ok {
+			t.Errorf("%s: accepted %t, message %q", host, msg == "", msg)
+		}
+	}
+	for _, site := range siteHosts {
+		for _, name := range strings.Fields(site.names) {
+			if !site.looksLike.MatchString(name) {
+				t.Errorf("%s is in the table of another site", name)
+			}
+		}
+	}
+}
+
 func TestDocumentedOptionsMatch(t *testing.T) {
 	b, err := os.ReadFile("docs/web-configs.md")
 	if err != nil {

@@ -451,7 +451,7 @@ func markPolled(id string, added int) {
 // pollSourceSnapshot fetches the newest cfg.PerSource items in a single window —
 // used by the scheduled poll and the initial add for a fast first batch.
 func pollSourceSnapshot(id, url, label, cfgFile, cfgJSON, cfgID string) (added int, missing bool) {
-	pre, cleanup, errMsg := buildConfigArgs(cfgFile, cfgJSON, cfgID)
+	pre, url, cleanup, errMsg := pollArgs(url, cfgFile, cfgJSON, cfgID)
 	defer cleanup()
 	if errMsg != "" {
 		setPollError(id, errMsg)
@@ -480,7 +480,7 @@ func pollSourceSnapshot(id, url, label, cfgFile, cfgJSON, cfgID string) (added i
 // Used by the manual rescan. Items are merged per page, so a later-page failure
 // still keeps everything fetched so far.
 func pollSourceFull(id, url, label, cfgFile, cfgJSON, cfgID string) (added int, missing bool) {
-	pre, cleanup, errMsg := buildConfigArgs(cfgFile, cfgJSON, cfgID)
+	pre, url, cleanup, errMsg := pollArgs(url, cfgFile, cfgJSON, cfgID)
 	defer cleanup()
 	if errMsg != "" {
 		setPollError(id, errMsg)
@@ -758,9 +758,9 @@ func handleSources(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	if r.Method == "POST" {
 		b := readJSON(r)
-		url := strings.TrimSpace(str(b, "url"))
-		if !strings.HasPrefix(strings.ToLower(url), "http") {
-			writeJSON(w, 400, map[string]any{"error": "need an http(s) gallery URL"})
+		url, msg := checkedSourceURL(strings.TrimSpace(str(b, "url")))
+		if msg != "" {
+			writeJSON(w, 400, map[string]any{"error": msg})
 			return
 		}
 		name := strings.TrimSpace(str(b, "name"))
@@ -841,6 +841,14 @@ func handleSourceUpdate(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
+	newURL := strings.TrimSpace(str(b, "url"))
+	if newURL != "" {
+		var msg string
+		if newURL, msg = checkedSourceURL(newURL); msg != "" {
+			writeJSON(w, 400, map[string]any{"error": msg})
+			return
+		}
+	}
 	s, found, err := store.GetSource(ctx, id)
 	if dbFail(w, err) {
 		return
@@ -862,8 +870,8 @@ func handleSourceUpdate(w http.ResponseWriter, r *http.Request) {
 		if _, ok := b["configId"]; ok { // presence-based so it can be cleared
 			s.ConfigID = strings.TrimSpace(str(b, "configId"))
 		}
-		if nu := strings.TrimSpace(str(b, "url")); nu != "" && strings.HasPrefix(strings.ToLower(nu), "http") && nu != s.URL {
-			s.URL = nu
+		if newURL != "" && newURL != s.URL {
+			s.URL = newURL
 			urlChanged = true
 		}
 		if dbFail(w, store.UpdateSource(ctx, s)) {

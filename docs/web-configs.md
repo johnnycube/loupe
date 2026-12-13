@@ -17,8 +17,9 @@ Config files on the server are not checked. Put there whatever you need.
 
 The options are chosen so that a visitor cannot run anything with them, reach
 files, or send logins from the server's own config files to a place of their choice.
-That rests on a look through the source of one gallery-dl version, so it lowers the
-risk and does not remove it. Set up only the logins you need, each
+The [address of a source](#addresses) is limited for the same reason. That rests on
+a look through the source of one gallery-dl version, so it lowers the risk and does
+not remove it. Set up only the logins you need, each
 [below its site](#logins-in-the-servers-config). This does not replace a login.
 Whoever reaches Loupe's port can still read the stored configs with their cookies
 and keys, change or delete sources, and see whatever the server's logins can see on
@@ -171,6 +172,23 @@ those cookies, headers and names with passwords to each site that somebody adds 
 a source, and with `generic` switched on to any address on the web. A cookies file
 in the format of browsers is safer than an object as well, because it says which
 domain each cookie belongs to.
+
+## Addresses
+
+The address of a source starts with `http://` or `https://`, then comes the host
+name, a port if needed, and a `/` before anything else. A name or password in front
+of an `@` is refused, and so is `\`. The host name consists of letters, digits, `-`,
+`_` and `.`; for names with other letters use the `xn--` form, which the address bar
+of most browsers gives you when you copy the address. Spaces and other letters behind
+the host name are fine. gallery-dl recognises a site by the text of the address, and
+with these rules that is always the host the request goes to.
+
+For some sites gallery-dl accepts more host names than the site has, and sends the
+login for the site there. Loupe has a list of the real names of bunkr, fapreactor,
+hiperdex, imgdrive, imgtaxi, imgwallet, mangapark, Pinterest and xhamster. Other
+names that look like one of these are refused, also mirrors that are not on the
+list. On Pinterest that concerns the country domains Loupe does not know, such as
+`pinterest.com.pe`: use the same address on `www.pinterest.com`.
 
 ## Switching the check off
 

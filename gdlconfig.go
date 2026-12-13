@@ -365,6 +365,77 @@ func configFilePath(name string) string {
 
 /* --------------------------------------------------------------- arguments */
 
+// siteHosts are the sites whose module in gallery-dl takes the host from the
+// address and accepts more names than the site has, so that anybody could register
+// one and receive the cookies and logins meant for the site. A host that looks like
+// the site has to be one of the names, or below one. Where the pattern combines
+// parts of names, only combinations known to be the site's are here.
+var siteHosts = []struct {
+	looksLike *regexp.Regexp
+	names     string // the first one is suggested in the message
+}{
+	{regexp.MustCompile(`(^|\.)pinterest\.`), `pinterest.com pinterest.at pinterest.ca pinterest.ch pinterest.cl
+		pinterest.co.kr pinterest.co.uk pinterest.com.au pinterest.com.mx pinterest.de pinterest.dk pinterest.es
+		pinterest.fr pinterest.ie pinterest.it pinterest.jp pinterest.nz pinterest.ph pinterest.pt pinterest.se`},
+	{regexp.MustCompile(`(^|\.)bunkr+\.`), `bunkr.cr bunkr.ac bunkr.ax bunkr.black bunkr.by bunkr.cat bunkr.ci bunkr.cx
+		bunkr.fi bunkr.is bunkr.la bunkr.lv bunkr.media bunkr.ph bunkr.pk bunkr.ps bunkr.red bunkr.ru bunkr.si
+		bunkr.site bunkr.sk bunkr.su bunkr.sx bunkr.to bunkr.ws bunkrr.ru bunkrr.su`},
+	{regexp.MustCompile(`(^|\.)xhamster\d?\.`), `xhamster.com xhamster.desi xhamster.one xhamster.porncache.net`},
+	{regexp.MustCompile(`(^|\.)(1st)?hiper(dex|toon)\d?\.`), `hiperdex.com`},
+	{regexp.MustCompile(`(^|\.)((manga|comic|read)park|parkmanga|mpark)\.`), `mangapark.net mangapark.com mangapark.io
+		mangapark.me mangapark.org mangapark.to mpark.to parkmanga.com parkmanga.net parkmanga.org`},
+	{regexp.MustCompile(`(^|\.)fapreactor`), `fapreactor.com`},
+	{regexp.MustCompile(`(^|\.)img(drive|taxi|wallet)\.`), `imgdrive.net imgtaxi.com imgwallet.com`},
+}
+
+// sourceURL matches an address every program reads the same way: no login, no
+// backslash, a host of plain names, and a "/" before anything else. gallery-dl
+// recognises a site by the text, but the library that opens the address would end
+// the host at a "#" or "?", and turns letters outside ASCII into others.
+var sourceURL = regexp.MustCompile(`^([Hh][Tt][Tt][Pp][Ss]?://)((?:[A-Za-z0-9_-]+\.)*[A-Za-z0-9_-]+)(:[0-9]{1,5})?(/[^\\\x00-\x1f\x7f]*)?$`)
+
+const sourceURLHelp = "need an http(s) gallery URL, such as https://site.example/gallery: no login in it, a / behind the host name, " +
+	`no \ anywhere, and a host name of a-z, 0-9, "-", "_" and "." (xn--... for others)`
+
+// checkedSourceURL returns the address of a source as gallery-dl gets it, put
+// together from the checked parts, or a user-facing error message.
+func checkedSourceURL(s string) (checked, errMsg string) {
+	m := sourceURL.FindStringSubmatch(s)
+	if m == nil {
+		return "", sourceURLHelp
+	}
+	host := strings.ToLower(m[2])
+	for _, site := range siteHosts {
+		names := strings.Fields(site.names)
+		if site.looksLike.MatchString(host) && !slices.ContainsFunc(names, func(name string) bool {
+			return host == name || strings.HasSuffix(host, "."+name)
+		}) {
+			return "", fmt.Sprintf("%s is not a known name of this site - use the same address on %s", trunc(host, 80), names[0])
+		}
+	}
+	var rest strings.Builder
+	for _, c := range []byte(m[4]) {
+		if c <= ' ' || c >= 0x7f || strings.IndexByte("\"<>`", c) >= 0 {
+			fmt.Fprintf(&rest, "%%%02X", c)
+		} else {
+			rest.WriteByte(c)
+		}
+	}
+	return strings.ToLower(m[1]) + host + m[3] + rest.String(), ""
+}
+
+// pollArgs assembles the gallery-dl arguments in front of --range for one source,
+// and the address to put behind it. The address is checked here again: one in the
+// database may be older than the check on saving, or come from an import.
+func pollArgs(url, cfgFile, cfgJSON, cfgID string) (pre []string, checkedURL string, cleanup func(), errMsg string) {
+	checkedURL, errMsg = checkedSourceURL(url)
+	if errMsg != "" {
+		return nil, "", func() {}, errMsg
+	}
+	pre, cleanup, errMsg = buildConfigArgs(cfgFile, cfgJSON, cfgID)
+	return pre, checkedURL, cleanup, errMsg
+}
+
 // buildConfigArgs assembles gallery-dl -c flags for a source's shared config
 // (by id), config file, and inline JSON (the JSON bodies staged to temp files).
 // Per-source config *adds* to gallery-dl's default config files; they apply in

@@ -75,13 +75,17 @@ that shaped them. For what it does and how to run it, see the README.
   ([web-configs.md](web-configs.md)). It is enforced where a stored config is
   staged for gallery-dl, and also on saving so the mistake shows early. gallery-dl
   gets the checked value encoded anew, not the stored text. A source can only name
-  config files in the operator's folder, which is checked on every run. `LOUPE_ALLOW_COMMANDS_FROM_WEB` switches the
+  config files in the operator's folder, and its address must be http or https;
+  both are checked on every run. `LOUPE_ALLOW_COMMANDS_FROM_WEB` switches the
   allowlist off. An object is accepted only under the name of a site from a list
   generated from the pinned gallery-dl (`gdlsites.go`). None of this is a substitute
   for a login.
 - **The server's logins.** A visitor chooses the address of a source, and the logins
   in the operator's config files are used for it. So options and headers that choose
-  where a request goes are refused.
+  where a request goes are refused. gallery-dl gets an address put together from
+  checked parts, with one possible reading of its host. Sites whose pattern in
+  gallery-dl fits names anybody could register are limited to their real names
+  (`siteHosts`).
 - **Untrusted metadata.** Item URLs, titles and keys come from remote sites via
   gallery-dl. They are stored and rendered as data; zip entry names are
   derived defensively; nothing from them reaches a shell.

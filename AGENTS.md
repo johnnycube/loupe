@@ -54,7 +54,8 @@ what it does and how it's deployed.
   (JSON Content-Type + Host/Origin checks); new endpoints must follow it.
 - Item URLs/metadata come from remote sites via gallery-dl: treat as untrusted.
 - Nothing from the web reaches gallery-dl unchecked: configs go through
-  `webConfig`, config files through `configFilePath`, all at run time. Before adding an option to the allowlist,
+  `webConfig`, config files through `configFilePath`, addresses through
+  `checkedSourceURL`, all at run time. Before adding an option to the allowlist,
   follow its value in gallery-dl's source (docs/web-configs.md says how).
 - `.github/workflows/release.yml` cuts a patch release when the Dockerfile's
   `ARG GALLERY_DL_VERSION=` or `ffmpeg=` pin changes on main and check + Docker

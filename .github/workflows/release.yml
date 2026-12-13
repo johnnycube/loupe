@@ -6,9 +6,10 @@
 # the latest release tag, this workflow cuts the next patch release of exactly
 # that commit, the way a manual one is made:
 #   1. regenerate CHANGELOG.md with git-cliff, commit `chore(release): vX.Y.Z`,
-#   2. tag that commit (annotated, signed) and push both atomically,
-#   3. dispatch docker.yaml on the tag (build, push and sign the image),
-#   4. publish the GitHub release with the git-cliff notes.
+#   2. tag that commit (annotated, signed) and push both atomically with the
+#      release bot's deploy key; the pushed tag makes docker.yaml build, push
+#      and sign the image,
+#   3. publish the GitHub release with the git-cliff notes.
 #
 # Only ever a patch: if main has unreleased feat or breaking commits since the
 # latest tag, the run skips with a notice and the next release is a manual one
@@ -28,11 +29,12 @@
 #     --certificate-identity=https://github.com/<owner>/loupe/.github/workflows/release.yml@refs/heads/main \
 #     --certificate-oidc-issuer=https://token.actions.githubusercontent.com
 #
-# Pushes made with GITHUB_TOKEN start no workflows. That keeps the release
-# commit from re-triggering anything, and is why the image build is dispatched
-# explicitly (workflow_dispatch is the documented exception). It also means
-# main must stay pushable by GITHUB_TOKEN: a branch protection rule or ruleset
-# on main needs a bypass for GitHub Actions.
+# The release bot is a deploy key with write access (secret RELEASE_BOT_KEY of
+# the `release-bot` environment, which only main can use). The repository rules
+# take changes to main through pull requests and let admins alone create v*
+# tags; a deploy key gets past both, GITHUB_TOKEN does not. Its push starts
+# workflows like any other: Docker runs on the release commit and on the tag,
+# and the run of this workflow that follows on main finds the commit released.
 #
 # Waiting for CI: the workflow runs when Docker completes on main, and Docker
 # only builds once check has passed on that commit. A failed run blocks the
@@ -40,12 +42,12 @@
 # commit's CI run does the release instead.
 #
 # If a run fails after the push, re-running it is a no-op (the tag now exists);
-# finish by hand with `gh workflow run docker.yaml --ref vX.Y.Z` and
-# `gh release create vX.Y.Z --verify-tag`.
+# finish by hand with `gh release create vX.Y.Z --verify-tag`, and re-run Docker
+# on the tag if the image is missing.
 name: release
 
 on:
-  # zizmor: ignore[dangerous-triggers] -- patch-release admits only push runs on main of this repository; no pull request code or artifacts are ever used
+  # zizmor: ignore[dangerous-triggers] -- decide admits only push runs on main of this repository; no pull request code or artifacts are ever used
   workflow_run:
     workflows: [Docker]
     types: [completed]
@@ -61,7 +63,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  patch-release:
+  decide:
     # A pushed commit on main of this repository (not a pull request from a
     # fork's "main", not a manual dispatch) whose run passed.
     if: >-
@@ -70,16 +72,11 @@ jobs:
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      contents: write  # push the release commit and tag, create the GitHub release
-      actions: write   # dispatch docker.yaml on the new tag
-      id-token: write  # gitsign: keyless signature of the commit and tag
-    env:
-      # renovate: datasource=go depName=github.com/sigstore/gitsign
-      GITSIGN_VERSION: v0.18.1
-      # renovate: datasource=pypi depName=git-cliff
-      GIT_CLIFF_VERSION: 2.14.2
+    timeout-minutes: 5
+    outputs:
+      release: ${{ steps.decide.outputs.release }}
+      version: ${{ steps.decide.outputs.version }}
+      runtime: ${{ steps.decide.outputs.runtime }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -164,8 +161,30 @@ jobs:
             } >> "$GITHUB_OUTPUT"
           fi
 
+  patch-release:
+    needs: decide
+    if: needs.decide.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: release-bot  # RELEASE_BOT_KEY: deploy key that may push to main and create v* tags; main only
+    permissions:
+      contents: write  # create the GitHub release
+      id-token: write  # gitsign: keyless signature of the commit and tag
+    env:
+      # renovate: datasource=go depName=github.com/sigstore/gitsign
+      GITSIGN_VERSION: v0.18.1
+      # renovate: datasource=pypi depName=git-cliff
+      GIT_CLIFF_VERSION: 2.14.2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The commit CI passed on, never a newer main.
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0  # tags, origin/main and history for git describe and git-cliff
+          persist-credentials: false
+
       - name: Set up Go
-        if: steps.decide.outputs.release == 'true'
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
@@ -175,18 +194,22 @@ jobs:
       # git-cliff from PyPI; both at the versions pinned above. git calls
       # gitsign by absolute path, so nothing is added to GITHUB_PATH.
       - name: Install gitsign and git-cliff
-        if: steps.decide.outputs.release == 'true'
         run: |
           go install "github.com/sigstore/gitsign@${GITSIGN_VERSION}"
           pipx install "git-cliff==${GIT_CLIFF_VERSION}"
 
       - name: Commit, tag and push
-        if: steps.decide.outputs.release == 'true'
         env:
-          VERSION: ${{ steps.decide.outputs.version }}
-          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.decide.outputs.version }}
+          RELEASE_BOT_KEY: ${{ secrets.RELEASE_BOT_KEY }}
+          # https://api.github.com/meta ssh_keys
+          GITHUB_HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
           GITSIGN_TOKEN_PROVIDER: github-actions
         run: |
+          if [ -z "$RELEASE_BOT_KEY" ]; then
+            echo "::error::the release-bot environment has no RELEASE_BOT_KEY"
+            exit 1
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git config gpg.format x509
@@ -207,24 +230,18 @@ jobs:
           fi
           git tag -s -m "$VERSION" "$VERSION"
 
-          # Credentials for this one push only (checkout persisted none).
-          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
-          echo "::add-mask::${auth}"
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" \
-            push --atomic origin "${refs[@]}"
-
-      - name: Build the image
-        if: steps.decide.outputs.release == 'true'
-        env:
-          VERSION: ${{ steps.decide.outputs.version }}
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run docker.yaml --repo "$GITHUB_REPOSITORY" --ref "$VERSION"
+          # The key signs nothing, it only pushes.
+          key="${RUNNER_TEMP}/release-bot"
+          (umask 077 && printf '%s\n' "$RELEASE_BOT_KEY" > "$key")
+          printf 'github.com %s\n' "$GITHUB_HOST_KEY" > "${RUNNER_TEMP}/known_hosts"
+          GIT_SSH_COMMAND="ssh -i ${key} -o IdentitiesOnly=yes -o UserKnownHostsFile=${RUNNER_TEMP}/known_hosts" \
+            git push --atomic "git@github.com:${GITHUB_REPOSITORY}.git" "${refs[@]}"
+          rm -f "$key"
 
       - name: Publish the GitHub release
-        if: steps.decide.outputs.release == 'true'
         env:
-          VERSION: ${{ steps.decide.outputs.version }}
-          RUNTIME: ${{ steps.decide.outputs.runtime }}
+          VERSION: ${{ needs.decide.outputs.version }}
+          RUNTIME: ${{ needs.decide.outputs.runtime }}
           GH_TOKEN: ${{ github.token }}
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}:${VERSION}"

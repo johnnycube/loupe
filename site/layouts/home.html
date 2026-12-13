@@ -1,0 +1,128 @@
+{{- /*
+  The home page: a strip of film on a light table, and a loupe that lies on the frame the visitor decides on.
+
+  Its words are the front matter of content/_index.md. The table is assets/js/table.js and the first half of
+  assets/css/site.css. Without JavaScript the film shows the decisions of params.decided and the loupe on the next
+  frame; the buttons are hidden.
+*/ -}}
+{{- define "film" -}}
+  {{- $p := .page.Params -}}
+  {{- range $i, $f := $p.frames -}}
+    {{- $image := resources.Get (printf "frames/%s.webp" $f.file) -}}
+    {{- if not $image }}{{ errorf "home page: no picture assets/frames/%s.webp" $f.file }}{{ end -}}
+    {{- $mark := "" }}{{ if lt $i (len $p.decided) }}{{ $mark = index $p.decided $i }}{{ end -}}
+    {{- $n := add $i 1 -}}
+    <li data-mark="{{ $mark }}" data-title="{{ $f.title }}">
+      <span class="film-edge" aria-hidden="true"><b>LOUPE</b><i>{{ $n }}</i><b>{{ $n }}A</b></span>
+      <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ if $.named }}Frame {{ $n }}: {{ $f.title }}{{ end }}" draggable="false" />
+      <svg class="film-mark" viewBox="0 0 38 37" aria-hidden="true" focusable="false">
+        {{- $v := mod $i 3 -}}
+        <path class="keep" pathLength="1" d="{{ index (slice
+          "M6.2 6.1C13 4.3 27 4.2 33.6 5.6c2.6 5.6 2.9 17.8.8 24.7C27 32.7 11 32.9 3.8 31 1.7 25 1.9 11 4.3 5c6-1.7 13-1.3 19-.6"
+          "M30 4.7C22 3.9 9 4.3 3.6 6 1.5 13 1.9 25.5 3.9 31.2 12 33 27 32.6 34.3 30.7 36.6 24 36.3 11 33.8 4.9 28 3.3 20 3.5 14.5 4.8"
+          "M4.4 9C2.1 16 2.6 26 4.6 31.6 13 33.2 26 32.9 33.9 31.3 36.5 23 36 11.5 34 5.3 25 3.7 11 4 4.6 5.5 2.7 9.5 2 15 2.3 20") $v }}" />
+        <path class="pass" pathLength="1" d="{{ index (slice "M5 7.4C14 14 24 22.5 33.4 30.6" "M6 6.6C15 14.5 23 21 32.6 31" "M4.6 8C15 14.6 25 23 33 29.8") $v }}" />
+        <path class="pass second" pathLength="1" d="{{ index (slice "M32.8 6.8C24 14.4 14 22 5.4 30.4" "M33.6 7.6C23 14 13 23.6 4.8 29.8" "M32.2 6.2C24.5 13 12 23.8 5.8 30.8") $v }}" />
+      </svg>
+    </li>
+  {{- end -}}
+{{- end -}}
+
+{{ define "main" }}
+  {{- $p := .Params -}}
+  {{- $start := len $p.decided -}}
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    {{- /* The menu of small screens. */}}
+    {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+  </div>
+  <main id="content" class="home">
+    <header class="home-head">
+      <h1>{{ $p.statement }}</h1>
+      <p>{{ $p.lead | markdownify }}</p>
+    </header>
+
+    <section class="table" aria-labelledby="table-hint" data-start="{{ $start }}" style="--i: {{ $start }}">
+      <div class="table-room">
+        <div class="table-sheet">
+          <ol class="film">{{ template "film" (dict "page" . "named" true) }}</ol>
+          <div class="glass" aria-hidden="true">
+            <div class="glass-view"><ol class="film">{{ template "film" (dict "page" . "named" false) }}</ol></div>
+            <span class="glass-stamp keep">KEEP</span>
+            <span class="glass-stamp pass">PASS</span>
+          </div>
+        </div>
+      </div>
+      <div class="table-bar">
+        <p class="table-count" role="status" aria-live="polite"></p>
+        <div class="table-buttons">
+          <button type="button" data-do="undo"><kbd>↑</kbd> Undo</button>
+          <button type="button" data-do="pass"><kbd>←</kbd> Pass</button>
+          <button type="button" data-do="keep" class="main"><kbd>→</kbd> Keep</button>
+        </div>
+        <div class="table-hint">
+          <p id="table-hint"><span class="by-key">Drag the loupe, or use the arrow keys.</span><span class="by-touch">Drag the loupe, or press a button.</span></p>
+          <p class="table-done">In the app they are now under Selects. None of these twelve comes up again.</p>
+          <button type="button" data-do="again">Start over</button>
+        </div>
+      </div>
+      <noscript><p class="table-noscript">Circled frames are kept, crossed ones are passed. The loupe lies on the next one. Deciding here needs JavaScript.</p></noscript>
+      {{- /* The wax pencil: an uneven edge for the marks. */}}
+      <svg width="0" height="0" class="table-filter" aria-hidden="true" focusable="false"><filter id="wax" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="2.2" /></filter></svg>
+    </section>
+
+    <section class="home-app" aria-labelledby="app">
+      <div class="home-text">
+        <h2 id="app">{{ $p.app.title }}</h2>
+        {{- range $p.app.text }}
+        <p>{{ . | markdownify }}</p>
+        {{- end }}
+        <p><a href="{{ partial "docs/link.html" "/docs/review" }}">All keys and gestures</a></p>
+      </div>
+      <div class="home-shots">
+        {{- range $name, $shot := dict "desk" $p.app.desk "phone" $p.app.phone }}
+        {{- $image := resources.Get (printf "shots/%s" $shot.src) }}
+        <img class="home-shot-{{ $name }}" src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ $shot.alt }}" loading="lazy" />
+        {{- end }}
+      </div>
+    </section>
+
+    <section class="home-split" aria-labelledby="facts">
+      <h2 id="facts">{{ $p.facts.title }}</h2>
+      <dl class="home-rows">
+        {{- range $p.facts.rows }}
+        <div><dt>{{ .term }}</dt><dd>{{ .text | markdownify }}</dd></div>
+        {{- end }}
+      </dl>
+    </section>
+
+    <section class="home-split" aria-labelledby="start">
+      <h2 id="start">{{ $p.start.title }}</h2>
+      <div>
+        <p>{{ $p.start.text }}</p>
+        {{ transform.Highlight (replace $p.start.command "{version}" (partial "docs/release.html" .)) "sh" }}
+        <p><a href="{{ partial "docs/link.html" $p.start.link }}">{{ $p.start.linkText }}</a></p>
+      </div>
+    </section>
+
+    <section class="home-split" aria-labelledby="limits">
+      <h2 id="limits">{{ $p.limits.title }}</h2>
+      <ul class="home-limits">
+        {{- range $p.limits.rows }}
+        <li>{{ . | markdownify }}</li>
+        {{- end }}
+      </ul>
+    </section>
+
+    <section class="home-split" aria-labelledby="docs">
+      <h2 id="docs">{{ $p.docs.title }}</h2>
+      <ul class="home-docs">
+        {{- with site.GetPage "/docs" }}{{ range .RegularPages.ByWeight }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}{{ end }}
+      </ul>
+    </section>
+  </main>
+  {{- with resources.Get "js/table.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{- end }}
+{{ end }}

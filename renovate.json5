@@ -38,6 +38,12 @@
 
   packageRules: [
     {
+      // The website's Hugo theme is vendored in site/_vendor: a bump of
+      // site/go.mod alone leaves the two apart and breaks the build.
+      matchFileNames: ['site/**'],
+      enabled: false,
+    },
+    {
       // The SvelteKit toolchain is version-locked as a unit: @sveltejs/kit
       // controls which @sveltejs/vite-plugin-svelte major it accepts and which
       // Vite range is supported. Bumping any one in isolation (e.g. the plugin

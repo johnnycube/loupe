@@ -2,6 +2,8 @@
 default_install_hook_types: [pre-commit, commit-msg, pre-push]
 default_stages: [pre-commit]
 fail_fast: false
+# Copies of other projects' files in the website, kept byte for byte.
+exclude: ^site/(_vendor|shared|static/fonts)/
 
 repos:
   # Hygiene (prek built-ins, offline)

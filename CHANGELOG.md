@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 Format: Keep a Changelog. Versioning: Semantic Versioning.
+## [2.0.0] - 2026-12-13
+
+### Fixed
+- **BREAKING** Limit gallery-dl configs from the web to checked options (security)
+- Only fetch source addresses with one possible host (security)
+- Keep the Bluesky session on Bluesky (security)
+- Keep logins out of stored error messages (security)
+- Forbid framing, opaque origins and cross-site zip requests (security)
+
+### Build
+- Check option names of the pinned gallery-dl
 ## [1.0.9] - 2026-12-08
 
 ### Fixed

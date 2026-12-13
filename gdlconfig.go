@@ -527,3 +527,34 @@ func (s *stagedConfigs) addFile(name string) error {
 	s.args = append(s.args, "-c", path)
 	return nil
 }
+
+/* ---------------------------------------------------------------- messages */
+
+var (
+	word     = regexp.MustCompile(`\S+`)
+	urlLogin = regexp.MustCompile(`//([^/\s]*|[^/\s:]+:\S*)@`)
+	keyValue = regexp.MustCompile(`(?i)((?:api[-_]?key|token|password|secret)(?:=|%3D|['"]: ?))(?:'[^']*'|"[^"]*"|[^\s…]\S*)`)
+	wordEnd  = regexp.MustCompile(`['")\]}>.,:]*$`)
+)
+
+// withoutSecrets cuts login and query from the addresses in a message. gallery-dl
+// prints the full address of a failed request, API keys from the server's config
+// included, and everybody who can open Loupe reads the message. Everything up to
+// the next space goes: an address may contain quotes and brackets, and a visitor
+// could put one in front of the key. Outside addresses, the value behind a name
+// like api_key goes.
+func withoutSecrets(msg string) string {
+	msg = word.ReplaceAllStringFunc(msg, func(w string) string {
+		w = urlLogin.ReplaceAllString(w, "//")
+		marks := "?&;"
+		if strings.Contains(w, "/") {
+			marks += "#"
+		}
+		start, end := strings.IndexAny(w, marks), wordEnd.FindString(w)
+		if start < 0 || start+1+len(end) >= len(w) {
+			return w // no query, or a question mark at the end of a sentence
+		}
+		return w[:start+1] + "…" + end
+	})
+	return keyValue.ReplaceAllString(msg, "${1}…")
+}

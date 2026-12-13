@@ -516,3 +516,68 @@ func TestObjectsOnlyForSites(t *testing.T) {
 		}
 	}
 }
+
+func TestErrorsCarryNoSecrets(t *testing.T) {
+	const secret = "SECRET"
+	for in, want := range map[string]string{
+		"HttpError: '401 Unauthorized' for 'https://x.example/index.php?tags=a&api_key=SECRET'":       "HttpError: '401 Unauthorized' for 'https://x.example/index.php?…'",
+		"HttpError: '404 Not Found' for 'https://x.example/p?tags=a'b)&api_key=SECRET&user_id=1'":     "HttpError: '404 Not Found' for 'https://x.example/p?…'",
+		"HTTPSConnectionPool(host='x', port=443): Max retries exceeded with url: /p?key=SECRET (Cau)": "HTTPSConnectionPool(host='x', port=443): Max retries exceeded with url: /p?… (Cau)",
+		"Invalid URL 'https://x.example/p?tags=a b&api_key=SECRET'":                                   "Invalid URL 'https://x.example/p?… b&…'",
+		"cannot reach http://user:SECRET@proxy.example:3128/":                                         "cannot reach http://proxy.example:3128/",
+		"cannot reach http://user:SEC/SECRET@proxy.example:3128":                                      "cannot reach http://proxy.example:3128",
+		"for 'https://x.example/cb#access_token=SECRET'":                                              "for 'https://x.example/cb#…'",
+		"for 'https://x.example/p?a;key=SECRET\u00a0SECRET'":                                          "for 'https://x.example/p?…'",
+		"shared config not found (was it deleted?)":                                                   "shared config not found (was it deleted?)",
+		"login failed: {'api_key': 'SECRET', 'user_id': '1', \"password\": \"SE SECRET\"}":            "login failed: {'api_key': …, 'user_id': '1', \"password\": …}",
+		"token=SECRET refused, secret%3DSECRET%26a too, 'password': 'a?b SECRET'":                     "token=… refused, secret%3D… too, 'password': …",
+		"Unexpected token: x":                        "Unexpected token: x",
+		"for 'https://x.example/@user/media/12'":     "for 'https://x.example/@user/media/12'",
+		"NotFoundError: post #12 could not be found": "NotFoundError: post #12 could not be found",
+	} {
+		got := withoutSecrets(in)
+		if got != want || strings.Contains(got, secret) {
+			t.Errorf("%q\n got %q\nwant %q", in, got, want)
+		}
+		if again := withoutSecrets(got); again != got {
+			t.Errorf("not stable: %q, then %q", got, again)
+		}
+	}
+	// Cut to length first, the end of a login would be missing and stay.
+	long := "[error] " + strings.Repeat("x", 170) + " http://user:" + secret + strings.Repeat("y", 40) + "@h/"
+	if got := lastLine(long); strings.Contains(got, secret) {
+		t.Errorf("login in a long message: %q", got)
+	}
+}
+
+func TestPollErrorStoredAndShownWithoutSecrets(t *testing.T) {
+	fake := filepath.Join(t.TempDir(), "gdl")
+	if err := os.WriteFile(fake, []byte("#!/bin/sh\necho \"[x][error] '401' for 'https://x.example/p?api_key=SECRET'\" >&2\nexit 4\n"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	old := cfg.GDL
+	cfg.GDL = fake
+	defer func() { cfg.GDL = old }()
+	for what, poll := range map[string]func(){
+		"poll": func() { pollSourceSnapshot("A", "http://a/", "Alpha", "", "", "") },
+		"scan": func() { pollSourceFull("A", "http://a/", "Alpha", "", "", "") },
+		// Stored by a version that did not cut the message.
+		"older version": func() {
+			if err := store.SetSourceError(bg, "A", "'401' for 'https://x.example/p?api_key=SECRET'", now()); err != nil {
+				t.Fatal(err)
+			}
+		},
+	} {
+		newStore()
+		addSource("A", "Alpha", "http://a/")
+		poll()
+		if stored := getSource("A").LastError; what != "older version" && (stored == "" || strings.Contains(stored, "SECRET")) {
+			t.Errorf("%s: stored %q", what, stored)
+		}
+		rr := httptest.NewRecorder()
+		handleSources(rr, httptest.NewRequestWithContext(t.Context(), "GET", "/api/sources", nil))
+		if body := rr.Body.String(); strings.Contains(body, "SECRET") || !strings.Contains(body, "401") {
+			t.Errorf("%s: shown %s", what, body)
+		}
+	}
+}

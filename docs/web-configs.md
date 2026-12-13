@@ -194,6 +194,14 @@ list. On Pinterest that concerns the country domains Loupe does not know, such a
 To list the likes of others, gallery-dl asks the server of that account, and sends
 the login's session to it.
 
+## Messages
+
+When a request fails, gallery-dl prints the full address, which for some sites
+contains the API key. Loupe cuts everything behind the `?`, a login in front of the
+`@`, and values behind names like `api_key`, `token`, `password` and `secret`, before
+it stores and shows a message. Run gallery-dl itself on the server if you need the
+full one.
+
 ## Switching the check off
 
 `LOUPE_ALLOW_COMMANDS_FROM_WEB=true` accepts every gallery-dl option from the web.

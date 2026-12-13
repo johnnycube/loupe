@@ -346,11 +346,11 @@ func parseError(s string) string {
 		if json.Unmarshal(m[1], &e) == nil {
 			switch {
 			case e.Error != "" && e.Message != "":
-				return trunc(e.Error+": "+e.Message, 200)
+				return trunc(withoutSecrets(e.Error+": "+e.Message), 200)
 			case e.Message != "":
-				return trunc(e.Message, 200)
+				return trunc(withoutSecrets(e.Message), 200)
 			case e.Error != "":
-				return trunc(e.Error, 200)
+				return trunc(withoutSecrets(e.Error), 200)
 			}
 		}
 	}
@@ -375,7 +375,7 @@ func lastLine(s string) string {
 	lines := strings.Split(strings.TrimSpace(s), "\n")
 	for i := len(lines) - 1; i >= 0; i-- {
 		if l := strings.TrimSpace(lines[i]); l != "" {
-			return trunc(l, 200)
+			return trunc(withoutSecrets(l), 200)
 		}
 	}
 	return ""
@@ -384,7 +384,7 @@ func lastLine(s string) string {
 /* ------------------------------------------------------------- polling */
 
 func setPollError(id, msg string) {
-	if err := store.SetSourceError(context.Background(), id, msg, now()); err != nil {
+	if err := store.SetSourceError(context.Background(), id, withoutSecrets(msg), now()); err != nil {
 		fmt.Println("db error (setPollError):", err)
 	}
 }
@@ -823,8 +823,9 @@ func handleSources(w http.ResponseWriter, r *http.Request) {
 		out = append(out, map[string]any{
 			"id": s.ID, "name": s.Name, "description": s.Description,
 			"url": s.URL, "configFile": s.ConfigFile, "configJson": s.ConfigJSON, "configId": s.ConfigID,
-			"lastPoll": s.LastPoll, "lastError": s.LastError,
-			"counts": c, "collections": inCol[s.ID],
+			"lastPoll":  s.LastPoll,
+			"lastError": withoutSecrets(s.LastError), // one stored by an older version may hold a key
+			"counts":    c, "collections": inCol[s.ID],
 		})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i]["name"].(string) < out[j]["name"].(string) })

@@ -81,7 +81,8 @@ gallery-dl configs entered in the browser may only contain
 [a list of checked options](docs/web-configs.md): logins, cookies, browser headers,
 pace, and what a site module lists. gallery-dl has other options that run programs,
 read and write files, or send the server's logins elsewhere; those work in config
-files on the server only. This limits what a visitor can do, it does not replace
+files on the server only. Messages from gallery-dl are shown without query strings,
+which can contain API keys. This limits what a visitor can do, it does not replace
 a login: the logins in the server's config are used for every source on their site,
 whoever added it. Put each one
 [below its site](docs/web-configs.md#logins-in-the-servers-config): what stands

@@ -89,17 +89,6 @@ var pollMu sync.Mutex
 
 func now() int64 { return time.Now().UnixMilli() }
 
-// expandPath resolves a leading ~/ to the user's home dir so source config
-// paths can be entered the natural way (e.g. ~/.config/gallery-dl/booru.conf).
-func expandPath(p string) string {
-	if strings.HasPrefix(p, "~/") {
-		if home, err := os.UserHomeDir(); err == nil {
-			return filepath.Join(home, p[2:])
-		}
-	}
-	return p
-}
-
 func uuid() string {
 	b := make([]byte, 16)
 	rand.Read(b)
@@ -357,11 +346,11 @@ func parseError(s string) string {
 		if json.Unmarshal(m[1], &e) == nil {
 			switch {
 			case e.Error != "" && e.Message != "":
-				return trunc(e.Error+": "+e.Message, 200)
+				return trunc(withoutSecrets(e.Error+": "+e.Message), 200)
 			case e.Message != "":
-				return trunc(e.Message, 200)
+				return trunc(withoutSecrets(e.Message), 200)
 			case e.Error != "":
-				return trunc(e.Error, 200)
+				return trunc(withoutSecrets(e.Error), 200)
 			}
 		}
 	}
@@ -386,7 +375,7 @@ func lastLine(s string) string {
 	lines := strings.Split(strings.TrimSpace(s), "\n")
 	for i := len(lines) - 1; i >= 0; i-- {
 		if l := strings.TrimSpace(lines[i]); l != "" {
-			return trunc(l, 200)
+			return trunc(withoutSecrets(l), 200)
 		}
 	}
 	return ""
@@ -395,7 +384,7 @@ func lastLine(s string) string {
 /* ------------------------------------------------------------- polling */
 
 func setPollError(id, msg string) {
-	if err := store.SetSourceError(context.Background(), id, msg, now()); err != nil {
+	if err := store.SetSourceError(context.Background(), id, withoutSecrets(msg), now()); err != nil {
 		fmt.Println("db error (setPollError):", err)
 	}
 }
@@ -404,72 +393,6 @@ func setPollError(id, msg string) {
 // pages through up to this many items per --range invocation, and we keep
 // requesting further windows until the source runs out (or cfg.RescanMax).
 const gdlPageSize = 1000
-
-// buildConfigArgs assembles gallery-dl -c flags for a source's shared config
-// (by id), config file, and inline JSON (the JSON bodies staged to temp files).
-// Per-source config *adds* to gallery-dl's default config files; they apply in
-// order (later overrides earlier), so we layer: defaults -> shared config ->
-// file -> inline JSON (most specific wins). The shared config is resolved from
-// the store on every poll, so editing it propagates to every referencing source.
-// The returned cleanup must always be called; errMsg is non-empty if unusable.
-func buildConfigArgs(cfgFile, cfgJSON, cfgID string) (pre []string, cleanup func(), errMsg string) {
-	var tmps []string
-	cleanup = func() {
-		for _, n := range tmps {
-			_ = os.Remove(n)
-		}
-	}
-	// stage writes a JSON body to a temp file and records it for cleanup.
-	stage := func(body string) (string, error) {
-		tmp, err := os.CreateTemp("", "loupe-cfg-*.json")
-		if err != nil {
-			return "", err
-		}
-		name := tmp.Name()
-		_, werr := tmp.WriteString(body)
-		_ = tmp.Close()
-		if werr != nil {
-			_ = os.Remove(name)
-			return "", werr
-		}
-		tmps = append(tmps, name)
-		return name, nil
-	}
-
-	// Shared config first: it is the common base that the source's own file and
-	// inline JSON then refine.
-	if cfgID != "" {
-		c, ok, err := store.GetConfig(context.Background(), cfgID)
-		if err != nil {
-			return nil, cleanup, "could not load shared config: " + err.Error()
-		}
-		if !ok {
-			return nil, cleanup, "shared config not found (was it deleted?)"
-		}
-		if strings.TrimSpace(c.ConfigJSON) != "" {
-			name, err := stage(c.ConfigJSON)
-			if err != nil {
-				return nil, cleanup, "could not stage shared config: " + err.Error()
-			}
-			pre = append(pre, "-c", name)
-		}
-	}
-	if cfgFile != "" {
-		path := expandPath(cfgFile)
-		if _, err := os.Stat(path); err != nil {
-			return nil, cleanup, "config file not found: " + cfgFile
-		}
-		pre = append(pre, "-c", path)
-	}
-	if cfgJSON != "" {
-		name, err := stage(cfgJSON)
-		if err != nil {
-			return nil, cleanup, "could not stage inline config: " + err.Error()
-		}
-		pre = append(pre, "-c", name)
-	}
-	return pre, cleanup, ""
-}
 
 // pageError returns a user-facing message if a gallery-dl page failed, else "".
 // gallery-dl fails two ways: an in-band [-1,{error}] message (exit 0, empty
@@ -528,7 +451,7 @@ func markPolled(id string, added int) {
 // pollSourceSnapshot fetches the newest cfg.PerSource items in a single window —
 // used by the scheduled poll and the initial add for a fast first batch.
 func pollSourceSnapshot(id, url, label, cfgFile, cfgJSON, cfgID string) (added int, missing bool) {
-	pre, cleanup, errMsg := buildConfigArgs(cfgFile, cfgJSON, cfgID)
+	pre, url, cleanup, errMsg := pollArgs(url, cfgFile, cfgJSON, cfgID)
 	defer cleanup()
 	if errMsg != "" {
 		setPollError(id, errMsg)
@@ -557,7 +480,7 @@ func pollSourceSnapshot(id, url, label, cfgFile, cfgJSON, cfgID string) (added i
 // Used by the manual rescan. Items are merged per page, so a later-page failure
 // still keeps everything fetched so far.
 func pollSourceFull(id, url, label, cfgFile, cfgJSON, cfgID string) (added int, missing bool) {
-	pre, cleanup, errMsg := buildConfigArgs(cfgFile, cfgJSON, cfgID)
+	pre, url, cleanup, errMsg := pollArgs(url, cfgFile, cfgJSON, cfgID)
 	defer cleanup()
 	if errMsg != "" {
 		setPollError(id, errMsg)
@@ -673,11 +596,27 @@ func hostAllowed(host string, extra map[string]bool) bool {
 	return extra[h]
 }
 
+// originAllowed decides whether a POST's Origin, if the browser sends one, is this
+// server: same as the Host, or itself an allowed host. The latter covers proxies
+// that rewrite Host to the backend's (Vite dev on :5173, a reverse proxy in
+// front) - the page still originates from an address the operator has sanctioned.
+// "null" has no host and is refused: a sandboxed frame or a local file sends it,
+// Loupe's own pages never do.
+func originAllowed(r *http.Request, extra map[string]bool) bool {
+	o := r.Header.Get("Origin")
+	if o == "" {
+		return true
+	}
+	u, err := url.Parse(o)
+	return err == nil && (strings.EqualFold(u.Host, r.Host) || hostAllowed(u.Hostname(), extra))
+}
+
 // guard is the security middleware in front of every route. It blocks
 // DNS-rebinding (foreign Host header) on all requests, and cross-site request
 // forgery on mutations: every POST must carry a JSON content type (an HTML form
 // can't) and, when the browser supplies an Origin, its host must match the
-// request's Host.
+// request's Host. No response may be shown in a frame, where another page could
+// lay itself over Loupe's buttons.
 func guard(next http.Handler) http.Handler {
 	extra := map[string]bool{}
 	for _, h := range strings.Split(env("LOUPE_ALLOWED_HOSTS", ""), ",") {
@@ -686,6 +625,8 @@ func guard(next http.Handler) http.Handler {
 		}
 	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Frame-Options", "DENY")
+		w.Header().Set("Content-Security-Policy", "frame-ancestors 'none'")
 		if !hostAllowed(hostname(r.Host), extra) {
 			writeJSON(w, 403, map[string]any{"error": "host not allowed — set LOUPE_ALLOWED_HOSTS"})
 			return
@@ -695,16 +636,9 @@ func guard(next http.Handler) http.Handler {
 				writeJSON(w, 415, map[string]any{"error": "Content-Type must be application/json"})
 				return
 			}
-			// The Origin must be this server: same as the Host, or itself an
-			// allowed host. The latter covers proxies that rewrite Host to the
-			// backend's (Vite dev on :5173, a reverse proxy in front) — the page
-			// still originates from an address the operator has sanctioned.
-			if o := r.Header.Get("Origin"); o != "" && o != "null" {
-				u, err := url.Parse(o)
-				if err != nil || (!strings.EqualFold(u.Host, r.Host) && !hostAllowed(u.Hostname(), extra)) {
-					writeJSON(w, 403, map[string]any{"error": "cross-origin request rejected"})
-					return
-				}
+			if !originAllowed(r, extra) {
+				writeJSON(w, 403, map[string]any{"error": "cross-origin request rejected"})
+				return
 			}
 		}
 		next.ServeHTTP(w, r)
@@ -738,22 +672,6 @@ func readJSON(r *http.Request) map[string]any {
 func str(m map[string]any, k string) string {
 	if v, ok := m[k].(string); ok {
 		return v
-	}
-	return ""
-}
-
-// validateConfigJSON returns "" if s is empty or a valid, reasonably-sized
-// gallery-dl config object; otherwise a user-facing error message.
-func validateConfigJSON(s string) string {
-	if s == "" {
-		return ""
-	}
-	if len(s) > 100000 {
-		return "config JSON is too large"
-	}
-	var v any
-	if json.Unmarshal([]byte(s), &v) != nil {
-		return "config is not valid JSON"
 	}
 	return ""
 }
@@ -851,9 +769,9 @@ func handleSources(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	if r.Method == "POST" {
 		b := readJSON(r)
-		url := strings.TrimSpace(str(b, "url"))
-		if !strings.HasPrefix(strings.ToLower(url), "http") {
-			writeJSON(w, 400, map[string]any{"error": "need an http(s) gallery URL"})
+		url, msg := checkedSourceURL(strings.TrimSpace(str(b, "url")))
+		if msg != "" {
+			writeJSON(w, 400, map[string]any{"error": msg})
 			return
 		}
 		name := strings.TrimSpace(str(b, "name"))
@@ -916,8 +834,9 @@ func handleSources(w http.ResponseWriter, r *http.Request) {
 		out = append(out, map[string]any{
 			"id": s.ID, "name": s.Name, "description": s.Description,
 			"url": s.URL, "configFile": s.ConfigFile, "configJson": s.ConfigJSON, "configId": s.ConfigID,
-			"lastPoll": s.LastPoll, "lastError": s.LastError,
-			"counts": c, "collections": inCol[s.ID],
+			"lastPoll":  s.LastPoll,
+			"lastError": withoutSecrets(s.LastError), // one stored by an older version may hold a key
+			"counts":    c, "collections": inCol[s.ID],
 		})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i]["name"].(string) < out[j]["name"].(string) })
@@ -930,6 +849,14 @@ func handleSourceUpdate(w http.ResponseWriter, r *http.Request) {
 	id := str(b, "id")
 	if _, ok := b["configJson"]; ok {
 		if msg := validateConfigJSON(strings.TrimSpace(str(b, "configJson"))); msg != "" {
+			writeJSON(w, 400, map[string]any{"error": msg})
+			return
+		}
+	}
+	newURL := strings.TrimSpace(str(b, "url"))
+	if newURL != "" {
+		var msg string
+		if newURL, msg = checkedSourceURL(newURL); msg != "" {
 			writeJSON(w, 400, map[string]any{"error": msg})
 			return
 		}
@@ -955,8 +882,8 @@ func handleSourceUpdate(w http.ResponseWriter, r *http.Request) {
 		if _, ok := b["configId"]; ok { // presence-based so it can be cleared
 			s.ConfigID = strings.TrimSpace(str(b, "configId"))
 		}
-		if nu := strings.TrimSpace(str(b, "url")); nu != "" && strings.HasPrefix(strings.ToLower(nu), "http") && nu != s.URL {
-			s.URL = nu
+		if newURL != "" && newURL != s.URL {
+			s.URL = newURL
 			urlChanged = true
 		}
 		if dbFail(w, store.UpdateSource(ctx, s)) {
@@ -1465,7 +1392,26 @@ func handleSelectsTxt(w http.ResponseWriter, r *http.Request) {
 	_, _ = io.WriteString(w, strings.Join(urls, "\n"))
 }
 
+// startedElsewhere reports whether another site's page caused a request, by the
+// header current browsers send to HTTPS and localhost addresses. An address typed
+// or bookmarked ("none") and a client without the header pass: they cannot be told
+// apart from a person.
+func startedElsewhere(r *http.Request) bool {
+	site := r.Header.Get("Sec-Fetch-Site")
+	return site == "cross-site" || site == "same-site"
+}
+
 func handleSelectsZip(w http.ResponseWriter, r *http.Request) {
+	// A GET that makes the server download every keep, so no image tag or link on
+	// another site may trigger it.
+	if startedElsewhere(r) {
+		writeJSON(w, 403, map[string]any{"error": "cross-site request rejected - open the zip from Loupe"})
+		return
+	}
+	writeSelectsZip(w, r)
+}
+
+func writeSelectsZip(w http.ResponseWriter, r *http.Request) {
 	good, err := store.ListGood(r.Context())
 	if err != nil {
 		http.Error(w, "db error", 500)
@@ -1627,6 +1573,10 @@ func main() {
 		fmt.Printf("gallery-dl %s found\n", gdlInfo.Version)
 	} else {
 		fmt.Println("gallery-dl NOT found — install it: pipx install gallery-dl")
+	}
+
+	if n := allowCommandsNotice(); n != "" {
+		fmt.Println(n)
 	}
 
 	mux := http.NewServeMux()

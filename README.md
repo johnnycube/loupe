@@ -67,19 +67,32 @@ unit, and a gallery-dl config template.
 ## Security
 
 **Loupe has no authentication.** Anyone who can reach the port can review your
-queue, manage sources, and read any gallery-dl credentials stored as per-source
-configs. Bind it to localhost (`LOUPE_HTTP_ADDR=127.0.0.1`, or
+queue, manage sources, read any gallery-dl credentials stored as per-source or
+shared configs, and have the server open web addresses of their choice. Bind it to localhost (`LOUPE_HTTP_ADDR=127.0.0.1`, or
 `-p 127.0.0.1:8787:8787` in Docker) and reach it via VPN/SSH tunnel, or put an
 authenticating reverse proxy in front of it.
 
 What is in place: mutating endpoints are POST-only, require a JSON content
 type, and reject cross-origin requests; a Host-header allowlist blocks DNS
 rebinding (IP literals and `localhost` always pass — set `LOUPE_ALLOWED_HOSTS`
-when serving via a hostname); the server never executes shell strings
-(gallery-dl is invoked with an argument vector). By design, Loupe fetches
-attacker-supplied-looking things: it polls whatever URLs you add and the zip
-export downloads item URLs server-side — another reason not to expose it to
-untrusted users.
+when serving via a hostname); no page may show Loupe in a frame; the zip export
+refuses requests started by another site's page, as far as the browser says so
+(they do for HTTPS and `localhost`).
+
+gallery-dl configs entered in the browser may only contain
+[a list of checked options](docs/web-configs.md): logins, cookies, browser headers,
+pace, and what a site module lists. gallery-dl has other options that run programs,
+read and write files, or send the server's logins elsewhere; those work in config
+files on the server only. Messages from gallery-dl are shown without query strings,
+which can contain API keys. This limits what a visitor can do, it does not replace
+a login: the logins in the server's config are used for every source on their site,
+whoever added it. Put each one
+[below its site](docs/web-configs.md#logins-in-the-servers-config): what stands
+directly below `extractor` goes to every site somebody adds.
+
+By design, Loupe fetches attacker-supplied-looking things: it polls whatever
+URLs you add and the zip export downloads item URLs server-side — another reason
+not to expose it to untrusted users.
 
 ## Configuration
 
@@ -90,6 +103,8 @@ All settings are `LOUPE_`-prefixed environment variables; all are optional.
 | `LOUPE_HTTP_ADDR`       | *(all)*      | bind address, e.g. `127.0.0.1`                                |
 | `LOUPE_HTTP_PORT`       | `8787`       | HTTP port                                                     |
 | `LOUPE_ALLOWED_HOSTS`   | *(empty)*    | comma-separated hostnames allowed in the Host header (reverse-proxy domains) |
+| `LOUPE_CONFIG_DIR`      | *(gallery-dl's)* | folder of the config files a source can name; default `~/.config/gallery-dl` |
+| `LOUPE_ALLOW_COMMANDS_FROM_WEB` | `false` | accept every gallery-dl option from the browser. **Everyone who can open Loupe can then run commands on the server**; only behind your own login |
 | `LOUPE_DB_DRIVER`       | `sqlite`     | `sqlite` \| `postgres` \| `mysql`                             |
 | `LOUPE_DB_DSN`          | *(embedded)* | DSN for the chosen driver; default is SQLite at `data/loupe.db` |
 | `LOUPE_POLL_MINUTES`    | `15`         | how often every source is re-checked                          |
@@ -117,9 +132,12 @@ in two layers:
    (`~/.config/gallery-dl/config.json`; in Docker mount it at
    `/app/.config/gallery-dl/config.json`) applies to every source. Template:
    [`samples/gallery-dl-config.example.json`](samples/gallery-dl-config.example.json).
-2. **Per source**: each source can add a config file path, an inline JSON
-   config, or a named shared config (managed in the UI), layered on top of the
-   global one — for the one source that needs different credentials.
+2. **Per source**: each source can add a config file, an inline JSON config, or
+   a named shared config (managed in the UI), layered on top of the global one —
+   for the one source that needs different credentials. A config file has to be in
+   the folder of the global config (or `LOUPE_CONFIG_DIR`). Inline and shared
+   configs take [a limited set of options](docs/web-configs.md); cookies go in as
+   names and values, a `cookies.txt` needs a config file.
 
 Poll failures (auth required, rate limit, invalid config …) surface as that
 source's error in the UI.

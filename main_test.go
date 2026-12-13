@@ -503,7 +503,7 @@ func TestSharedConfigResolvesAndPropagates(t *testing.T) {
 	newStore()
 	// A shared config referenced by a source is staged for gallery-dl, and
 	// editing it changes what the next poll sees — the whole point of sharing.
-	if err := store.InsertConfig(bg, &repo.Config{ID: "c1", Name: "reddit", ConfigJSON: `{"extractor":{"reddit":{"a":1}}}`, AddedAt: now()}); err != nil {
+	if err := store.InsertConfig(bg, &repo.Config{ID: "c1", Name: "reddit", ConfigJSON: `{"extractor":{"reddit":{"limit":1}}}`, AddedAt: now()}); err != nil {
 		t.Fatal(err)
 	}
 	pre, cleanup, msg := buildConfigArgs("", "", "c1")
@@ -512,18 +512,18 @@ func TestSharedConfigResolvesAndPropagates(t *testing.T) {
 	}
 	bodies := readStagedConfigs(t, pre)
 	cleanup()
-	if len(bodies) != 1 || !strings.Contains(bodies[0], `"a":1`) {
+	if len(bodies) != 1 || !strings.Contains(bodies[0], `"limit":1`) {
 		t.Fatalf("shared config not staged: %v", bodies)
 	}
 
 	// Edit the config; a fresh build must reflect it without touching the source.
-	if err := store.UpdateConfig(bg, &repo.Config{ID: "c1", Name: "reddit", ConfigJSON: `{"extractor":{"reddit":{"a":2}}}`}); err != nil {
+	if err := store.UpdateConfig(bg, &repo.Config{ID: "c1", Name: "reddit", ConfigJSON: `{"extractor":{"reddit":{"limit":2}}}`}); err != nil {
 		t.Fatal(err)
 	}
 	pre2, cleanup2, _ := buildConfigArgs("", "", "c1")
 	bodies2 := readStagedConfigs(t, pre2)
 	cleanup2()
-	if len(bodies2) != 1 || !strings.Contains(bodies2[0], `"a":2`) {
+	if len(bodies2) != 1 || !strings.Contains(bodies2[0], `"limit":2`) {
 		t.Fatalf("edited shared config not reflected: %v", bodies2)
 	}
 }
@@ -532,10 +532,10 @@ func TestSharedConfigLayersBeforeInline(t *testing.T) {
 	newStore()
 	// Order matters: shared config is the base, the source's own inline JSON
 	// overrides it — so inline must come last in the -c list.
-	if err := store.InsertConfig(bg, &repo.Config{ID: "c1", Name: "base", ConfigJSON: `{"shared":true}`, AddedAt: now()}); err != nil {
+	if err := store.InsertConfig(bg, &repo.Config{ID: "c1", Name: "base", ConfigJSON: `{"extractor":{"username":"shared"}}`, AddedAt: now()}); err != nil {
 		t.Fatal(err)
 	}
-	pre, cleanup, msg := buildConfigArgs("", `{"inline":true}`, "c1")
+	pre, cleanup, msg := buildConfigArgs("", `{"extractor":{"username":"inline"}}`, "c1")
 	if msg != "" {
 		t.Fatalf("unexpected error: %s", msg)
 	}

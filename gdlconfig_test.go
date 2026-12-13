@@ -389,6 +389,16 @@ func TestSourceURLIsRewritten(t *testing.T) {
 	}
 }
 
+// A login at Bluesky must not go to the server of the account in the address.
+func TestFixedOptionsOnEveryRun(t *testing.T) {
+	pre, _, cleanup, msg := pollArgs("https://bsky.app/profile/a.example/likes", "", `{"extractor":{"bluesky":{"reposts":true}}}`, "")
+	defer cleanup()
+	args := strings.Join(pre, " ")
+	if msg != "" || !strings.Contains(args, "bluesky.likes.endpoint=getActorLikes") || !strings.Contains(args, "bluesky.cookies=null") || !strings.Contains(args, "-c ") {
+		t.Errorf("arguments %q, message %q", args, msg)
+	}
+}
+
 func TestSiteNames(t *testing.T) {
 	for host, ok := range map[string]bool{
 		"bunkr.cr": true, "app.bunkr.si": true, "bunkrr.su": true, "bunkrrrr.cr": false, "bunkrr.cr": false, "bunkr.org": false, "bunkr.example": false,

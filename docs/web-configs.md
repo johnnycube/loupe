@@ -190,6 +190,10 @@ names that look like one of these are refused, also mirrors that are not on the
 list. On Pinterest that concerns the country domains Loupe does not know, such as
 `pinterest.com.pe`: use the same address on `www.pinterest.com`.
 
+`https://bsky.app/profile/NAME/likes` only works for the account that is logged in.
+To list the likes of others, gallery-dl asks the server of that account, and sends
+the login's session to it.
+
 ## Switching the check off
 
 `LOUPE_ALLOW_COMMANDS_FROM_WEB=true` accepts every gallery-dl option from the web.

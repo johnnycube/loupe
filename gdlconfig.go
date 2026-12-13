@@ -424,6 +424,16 @@ func checkedSourceURL(s string) (checked, errMsg string) {
 	return strings.ToLower(m[1]) + host + m[3] + rest.String(), ""
 }
 
+// fixedOptions are set on every run, over all config files. Likes on Bluesky are read
+// from the server that hosts the account in the address, and gallery-dl sends that
+// server the session of the login. With getActorLikes it asks Bluesky itself, which
+// shows the likes of the account that is logged in. The module needs no cookies,
+// but would send them to such servers as well.
+var fixedOptions = []string{
+	"-o", "extractor.bluesky.likes.endpoint=getActorLikes",
+	"-o", "extractor.bluesky.cookies=null",
+}
+
 // pollArgs assembles the gallery-dl arguments in front of --range for one source,
 // and the address to put behind it. The address is checked here again: one in the
 // database may be older than the check on saving, or come from an import.
@@ -433,7 +443,7 @@ func pollArgs(url, cfgFile, cfgJSON, cfgID string) (pre []string, checkedURL str
 		return nil, "", func() {}, errMsg
 	}
 	pre, cleanup, errMsg = buildConfigArgs(cfgFile, cfgJSON, cfgID)
-	return pre, checkedURL, cleanup, errMsg
+	return append(slices.Clone(fixedOptions), pre...), checkedURL, cleanup, errMsg
 }
 
 // buildConfigArgs assembles gallery-dl -c flags for a source's shared config

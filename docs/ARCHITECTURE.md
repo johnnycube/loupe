@@ -85,7 +85,8 @@ that shaped them. For what it does and how to run it, see the README.
   where a request goes are refused. gallery-dl gets an address put together from
   checked parts, with one possible reading of its host. Sites whose pattern in
   gallery-dl fits names anybody could register are limited to their real names
-  (`siteHosts`).
+  (`siteHosts`), and `fixedOptions` keep a session from going to a server named by an
+  account.
 - **Untrusted metadata.** Item URLs, titles and keys come from remote sites via
   gallery-dl. They are stored and rendered as data; zip entry names are
   derived defensively; nothing from them reaches a shell.

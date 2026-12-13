@@ -27,6 +27,7 @@ that shaped them. For what it does and how to run it, see the README.
 | gallery-dl | external binary on `PATH` (`LOUPE_GALLERY_DL`) | the only extractor; invoked as `gallery-dl -j <url>` with an argument vector, never a shell string |
 | poller | `main.go` (`pollAll`, `pollSourceSnapshot`, `pollSourceFull`) | runs every `LOUPE_POLL_MINUTES`; a cheap newest-N snapshot per source, or a full paged rescan on demand |
 | parser / merger | `main.go` (`parseDump`, `mergeExtracted`) | turns gallery-dl's JSON dump into items and inserts the ones not yet known for that source |
+| config check | `gdlconfig.go` (`webConfig`, `configFilePath`) | decides which gallery-dl options a config from the web may contain and which config files a source may name |
 | HTTP API | `main.go` (`handle*`, `guard`) | stdlib `net/http`; every mutating endpoint is POST-only behind the `guard` middleware |
 | repo | `internal/repo` | the storage interface plus one adapter per engine; all SQL is sqlc-generated from `internal/db/<engine>/query.sql` |
 | migrations | `internal/db/<engine>/migrations` | goose migrations, one set per engine, applied at start-up |
@@ -46,7 +47,8 @@ that shaped them. For what it does and how to run it, see the README.
 
 1. **Poll.** The scheduler (or a user action) calls gallery-dl for a source.
    Per-source config is layered on top of gallery-dl's own global config by
-   staging temp files and passing them as config arguments.
+   staging temp files and passing them as config arguments. Inline and shared
+   configs are checked at this point, whatever way they got into the database.
 2. **Parse.** The JSON dump is reduced to `(url, sample, title, imageKey)`;
    `imageKey` prefers a stable id (`md5`, `id`) and falls back to the URL.
    Everything here is untrusted input from a remote site.
@@ -68,6 +70,18 @@ that shaped them. For what it does and how to run it, see the README.
 - **Request guard.** Mutations are POST with a JSON content type; `Origin` must
   match and `Host` must be an IP literal, `localhost`, or listed in
   `LOUPE_ALLOWED_HOSTS` (DNS-rebinding defence).
+- **Configs from the web.** gallery-dl's configuration can run programs and reach
+  files, so inline and shared configs pass an allowlist of options
+  ([web-configs.md](web-configs.md)). It is enforced where a stored config is
+  staged for gallery-dl, and also on saving so the mistake shows early. gallery-dl
+  gets the checked value encoded anew, not the stored text. A source can only name
+  config files in the operator's folder, which is checked on every run. `LOUPE_ALLOW_COMMANDS_FROM_WEB` switches the
+  allowlist off. An object is accepted only under the name of a site from a list
+  generated from the pinned gallery-dl (`gdlsites.go`). None of this is a substitute
+  for a login.
+- **The server's logins.** A visitor chooses the address of a source, and the logins
+  in the operator's config files are used for it. So options and headers that choose
+  where a request goes are refused.
 - **Untrusted metadata.** Item URLs, titles and keys come from remote sites via
   gallery-dl. They are stored and rendered as data; zip entry names are
   derived defensively; nothing from them reaches a shell.
@@ -95,6 +109,7 @@ that shaped them. For what it does and how to run it, see the README.
 ## Where to look
 
 - `main.go` — config, gallery-dl invocation, polling, every HTTP handler.
+- `gdlconfig.go` — which configs from the web gallery-dl gets to see.
 - `internal/repo/repo.go` — the `Repo` interface and the model structs.
 - `internal/db/<engine>/query.sql` — the SQL; `make sqlc` regenerates the code.
 - `frontend/src/routes/[...path]/+page.svelte` — the UI; shared state in

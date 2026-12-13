@@ -8,6 +8,8 @@
 #
 # State lives in /var/lib/loupe/data (WorkingDirectory + the SQLite default).
 # gallery-dl credentials go in /var/lib/loupe/.config/gallery-dl/config.json.
+# Config files for single sources belong in the same folder; the web UI can only
+# name files in there.
 
 [Unit]
 Description=Loupe gallery watcher

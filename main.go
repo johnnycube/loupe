@@ -89,17 +89,6 @@ var pollMu sync.Mutex
 
 func now() int64 { return time.Now().UnixMilli() }
 
-// expandPath resolves a leading ~/ to the user's home dir so source config
-// paths can be entered the natural way (e.g. ~/.config/gallery-dl/booru.conf).
-func expandPath(p string) string {
-	if strings.HasPrefix(p, "~/") {
-		if home, err := os.UserHomeDir(); err == nil {
-			return filepath.Join(home, p[2:])
-		}
-	}
-	return p
-}
-
 func uuid() string {
 	b := make([]byte, 16)
 	rand.Read(b)
@@ -405,72 +394,6 @@ func setPollError(id, msg string) {
 // requesting further windows until the source runs out (or cfg.RescanMax).
 const gdlPageSize = 1000
 
-// buildConfigArgs assembles gallery-dl -c flags for a source's shared config
-// (by id), config file, and inline JSON (the JSON bodies staged to temp files).
-// Per-source config *adds* to gallery-dl's default config files; they apply in
-// order (later overrides earlier), so we layer: defaults -> shared config ->
-// file -> inline JSON (most specific wins). The shared config is resolved from
-// the store on every poll, so editing it propagates to every referencing source.
-// The returned cleanup must always be called; errMsg is non-empty if unusable.
-func buildConfigArgs(cfgFile, cfgJSON, cfgID string) (pre []string, cleanup func(), errMsg string) {
-	var tmps []string
-	cleanup = func() {
-		for _, n := range tmps {
-			_ = os.Remove(n)
-		}
-	}
-	// stage writes a JSON body to a temp file and records it for cleanup.
-	stage := func(body string) (string, error) {
-		tmp, err := os.CreateTemp("", "loupe-cfg-*.json")
-		if err != nil {
-			return "", err
-		}
-		name := tmp.Name()
-		_, werr := tmp.WriteString(body)
-		_ = tmp.Close()
-		if werr != nil {
-			_ = os.Remove(name)
-			return "", werr
-		}
-		tmps = append(tmps, name)
-		return name, nil
-	}
-
-	// Shared config first: it is the common base that the source's own file and
-	// inline JSON then refine.
-	if cfgID != "" {
-		c, ok, err := store.GetConfig(context.Background(), cfgID)
-		if err != nil {
-			return nil, cleanup, "could not load shared config: " + err.Error()
-		}
-		if !ok {
-			return nil, cleanup, "shared config not found (was it deleted?)"
-		}
-		if strings.TrimSpace(c.ConfigJSON) != "" {
-			name, err := stage(c.ConfigJSON)
-			if err != nil {
-				return nil, cleanup, "could not stage shared config: " + err.Error()
-			}
-			pre = append(pre, "-c", name)
-		}
-	}
-	if cfgFile != "" {
-		path := expandPath(cfgFile)
-		if _, err := os.Stat(path); err != nil {
-			return nil, cleanup, "config file not found: " + cfgFile
-		}
-		pre = append(pre, "-c", path)
-	}
-	if cfgJSON != "" {
-		name, err := stage(cfgJSON)
-		if err != nil {
-			return nil, cleanup, "could not stage inline config: " + err.Error()
-		}
-		pre = append(pre, "-c", name)
-	}
-	return pre, cleanup, ""
-}
-
 // pageError returns a user-facing message if a gallery-dl page failed, else "".
 // gallery-dl fails two ways: an in-band [-1,{error}] message (exit 0, empty
 // stderr — e.g. auth required) or a non-zero exit with a stderr message.
@@ -738,22 +661,6 @@ func readJSON(r *http.Request) map[string]any {
 func str(m map[string]any, k string) string {
 	if v, ok := m[k].(string); ok {
 		return v
-	}
-	return ""
-}
-
-// validateConfigJSON returns "" if s is empty or a valid, reasonably-sized
-// gallery-dl config object; otherwise a user-facing error message.
-func validateConfigJSON(s string) string {
-	if s == "" {
-		return ""
-	}
-	if len(s) > 100000 {
-		return "config JSON is too large"
-	}
-	var v any
-	if json.Unmarshal([]byte(s), &v) != nil {
-		return "config is not valid JSON"
 	}
 	return ""
 }
@@ -1627,6 +1534,10 @@ func main() {
 		fmt.Printf("gallery-dl %s found\n", gdlInfo.Version)
 	} else {
 		fmt.Println("gallery-dl NOT found — install it: pipx install gallery-dl")
+	}
+
+	if n := allowCommandsNotice(); n != "" {
+		fmt.Println(n)
 	}
 
 	mux := http.NewServeMux()

@@ -1,0 +1,2807 @@
+{
+ "version": "1.32.22",
+ "options": {
+  "access-token": [
+   "extractor/imagechest",
+   "extractor/mastodon",
+   "extractor/misskey",
+   "oauth"
+  ],
+  "access-token-secret": [
+   "oauth"
+  ],
+  "actions": [
+   "job"
+  ],
+  "adjust-extensions": [
+   "downloader/http"
+  ],
+  "ads": [
+   "extractor/twitter"
+  ],
+  "allowed": [
+   "extractor/boosty"
+  ],
+  "animated": [
+   "extractor/steamgriddb"
+  ],
+  "announcements": [
+   "extractor/kemono"
+  ],
+  "ansi": [
+   "__init__"
+  ],
+  "api": [
+   "extractor/civitai",
+   "extractor/reddit"
+  ],
+  "api-key": [
+   "extractor/blogger",
+   "extractor/civitai",
+   "extractor/gelbooru_v02",
+   "extractor/nhentai",
+   "extractor/oauth",
+   "extractor/philomena",
+   "extractor/pixeldrain",
+   "extractor/twibooru",
+   "extractor/wallhaven",
+   "extractor/weasyl",
+   "oauth"
+  ],
+  "api-parameters": [
+   "extractor/mangadex"
+  ],
+  "api-path": [
+   "extractor/wikimedia"
+  ],
+  "api-secret": [
+   "extractor/oauth",
+   "oauth"
+  ],
+  "api-server": [
+   "extractor/bluesky",
+   "extractor/mangadex"
+  ],
+  "api-token": [
+   "extractor/gofile"
+  ],
+  "archive": [
+   "job"
+  ],
+  "archive-event": [
+   "job"
+  ],
+  "archive-format": [
+   "job"
+  ],
+  "archive-mode": [
+   "job"
+  ],
+  "archive-pragma": [
+   "job"
+  ],
+  "archive-prefix": [
+   "job"
+  ],
+  "archive-reuse": [
+   "job"
+  ],
+  "archive-table": [
+   "job"
+  ],
+  "archives": [
+   "extractor/kemono",
+   "extractor/pawchive"
+  ],
+  "archives-format": [
+   "extractor/kemono",
+   "extractor/pawchive"
+  ],
+  "article": [
+   "extractor/skeb"
+  ],
+  "articles": [
+   "extractor/twitter"
+  ],
+  "ascii": [
+   "job"
+  ],
+  "async": [
+   "job"
+  ],
+  "attachments": [
+   "extractor/xenforo"
+  ],
+  "audio": [
+   "extractor/foriio",
+   "extractor/instagram",
+   "extractor/tiktok"
+  ],
+  "author-followups": [
+   "extractor/facebook"
+  ],
+  "auto-unwatch": [
+   "extractor/deviantart"
+  ],
+  "auto-watch": [
+   "extractor/deviantart"
+  ],
+  "avatar": [
+   "extractor/tumblr"
+  ],
+  "banners": [
+   "extractor/webtoons"
+  ],
+  "base-directory": [
+   "path"
+  ],
+  "bgm": [
+   "extractor/webtoons"
+  ],
+  "blacklist": [
+   "job"
+  ],
+  "blacklist-tags": [
+   "job"
+  ],
+  "bought": [
+   "extractor/boosty"
+  ],
+  "browser": [
+   "extractor/common",
+   "extractor/oauth"
+  ],
+  "cache": [
+   "extractor/oauth"
+  ],
+  "captions": [
+   "extractor/pixiv"
+  ],
+  "cards": [
+   "extractor/mastodon",
+   "extractor/twitter"
+  ],
+  "cards-blacklist": [
+   "extractor/twitter"
+  ],
+  "category-map": [
+   "__init__"
+  ],
+  "category-transfer": [
+   "job"
+  ],
+  "cbz": [
+   "extractor/schalenetwork"
+  ],
+  "chapter-filter": [
+   "job"
+  ],
+  "chapter-range": [
+   "job"
+  ],
+  "chapter-reverse": [
+   "extractor/common",
+   "extractor/foolslide",
+   "extractor/madokami",
+   "extractor/mangadex",
+   "extractor/mangapark"
+  ],
+  "chapter-unique": [
+   "job"
+  ],
+  "child-filter": [
+   "job"
+  ],
+  "child-range": [
+   "job"
+  ],
+  "child-unique": [
+   "job"
+  ],
+  "children": [
+   "job"
+  ],
+  "chunk-size": [
+   "downloader/http"
+  ],
+  "ciphers": [
+   "extractor/common"
+  ],
+  "client-id": [
+   "extractor/deviantart",
+   "extractor/imgur",
+   "extractor/mangadex",
+   "extractor/oauth",
+   "extractor/pixiv",
+   "extractor/reddit"
+  ],
+  "client-secret": [
+   "extractor/deviantart",
+   "extractor/mangadex",
+   "extractor/oauth",
+   "extractor/pixiv"
+  ],
+  "cmdline-args": [
+   "ytdl"
+  ],
+  "colors": [
+   "output"
+  ],
+  "comments": [
+   "extractor/deviantart",
+   "extractor/fanbox",
+   "extractor/furaffinity",
+   "extractor/kemono",
+   "extractor/pawchive",
+   "extractor/philomena",
+   "extractor/pixiv",
+   "extractor/plurk",
+   "extractor/reddit",
+   "extractor/twibooru"
+  ],
+  "comments-avatars": [
+   "extractor/deviantart"
+  ],
+  "config-file": [
+   "ytdl"
+  ],
+  "config-map": [
+   "config"
+  ],
+  "consume-content": [
+   "downloader/http"
+  ],
+  "contexts": [
+   "extractor/flickr"
+  ],
+  "conversations": [
+   "extractor/twitter"
+  ],
+  "cookies": [
+   "__init__",
+   "extractor/common",
+   "extractor/shimmie2",
+   "extractor/xenforo"
+  ],
+  "cookies-domain": [
+   "extractor/danbooru"
+  ],
+  "cookies-select": [
+   "extractor/common"
+  ],
+  "cookies-session": [
+   "extractor/danbooru"
+  ],
+  "cookies-update": [
+   "extractor/common"
+  ],
+  "covers": [
+   "extractor/instagram",
+   "extractor/khinsider",
+   "extractor/mangadex",
+   "extractor/pixiv",
+   "extractor/tiktok"
+  ],
+  "crt": [
+   "extractor/schalenetwork"
+  ],
+  "csrf": [
+   "extractor/twitter"
+  ],
+  "cursor": [
+   "extractor/instagram",
+   "extractor/patreon",
+   "extractor/pixiv",
+   "extractor/twitter"
+  ],
+  "data-saver": [
+   "extractor/mangadex"
+  ],
+  "date-after": [
+   "job"
+  ],
+  "date-before": [
+   "job"
+  ],
+  "date-format": [
+   "extractor/common"
+  ],
+  "date-max": [
+   "extractor/common"
+  ],
+  "date-min": [
+   "extractor/common"
+  ],
+  "deferred": [
+   "extractor/pawchive"
+  ],
+  "deprecations": [
+   "ytdl"
+  ],
+  "depth": [
+   "extractor/bluesky"
+  ],
+  "descriptions": [
+   "extractor/furaffinity",
+   "extractor/hentaifoundry"
+  ],
+  "dimensions": [
+   "extractor/steamgriddb"
+  ],
+  "directory": [
+   "path"
+  ],
+  "dms": [
+   "extractor/kemono"
+  ],
+  "domain": [
+   "extractor/exhentai",
+   "extractor/filester",
+   "extractor/lolisafe",
+   "extractor/onlyhaven",
+   "extractor/pawchive",
+   "extractor/pinterest",
+   "extractor/vipergirls",
+   "extractor/vk"
+  ],
+  "download": [
+   "job"
+  ],
+  "download-fake-png": [
+   "extractor/steamgriddb"
+  ],
+  "duplicates": [
+   "extractor/kemono",
+   "extractor/pawchive"
+  ],
+  "embeds": [
+   "extractor/discord",
+   "extractor/fanbox",
+   "extractor/iwara",
+   "extractor/joyreactor",
+   "extractor/pixiv",
+   "extractor/reddit",
+   "extractor/sankakucomplex",
+   "extractor/xenforo"
+  ],
+  "emoticons": [
+   "extractor/arcalive"
+  ],
+  "enabled": [
+   "__init__",
+   "extractor/generic",
+   "extractor/ytdl",
+   "job"
+  ],
+  "endpoint": [
+   "extractor/bluesky",
+   "extractor/bunkr",
+   "extractor/kemono",
+   "extractor/pawchive"
+  ],
+  "environment": [
+   "__init__"
+  ],
+  "environment-expand": [
+   "__init__"
+  ],
+  "epilepsy": [
+   "extractor/steamgriddb"
+  ],
+  "exif": [
+   "extractor/flickr"
+  ],
+  "expand": [
+   "extractor/kemono",
+   "extractor/onlyhaven",
+   "extractor/pawchive",
+   "extractor/twitter"
+  ],
+  "extension-map": [
+   "path"
+  ],
+  "extensions": [
+   "extractor/zerochan"
+  ],
+  "external": [
+   "extractor/artstation",
+   "extractor/danbooru",
+   "extractor/foriio",
+   "extractor/furaffinity",
+   "extractor/pillowfort",
+   "extractor/plurk",
+   "extractor/tumblr"
+  ],
+  "extra": [
+   "extractor/deviantart"
+  ],
+  "extractor-metadata": [
+   "job"
+  ],
+  "fallback": [
+   "__init__",
+   "job"
+  ],
+  "fallback-delay": [
+   "extractor/tumblr"
+  ],
+  "fallback-retries": [
+   "extractor/exhentai",
+   "extractor/facebook",
+   "extractor/nitter",
+   "extractor/tumblr"
+  ],
+  "fav": [
+   "extractor/exhentai"
+  ],
+  "favorites": [
+   "extractor/kemono",
+   "extractor/pawchive"
+  ],
+  "fb-dtsg": [
+   "extractor/instagram"
+  ],
+  "fee-max": [
+   "extractor/fanbox"
+  ],
+  "fee-min": [
+   "extractor/fanbox"
+  ],
+  "file": [
+   "cache"
+  ],
+  "file-filter": [
+   "job"
+  ],
+  "file-range": [
+   "job"
+  ],
+  "file-types": [
+   "extractor/steamgriddb"
+  ],
+  "file-unique": [
+   "job"
+  ],
+  "file_url": [
+   "extractor/shimmie2"
+  ],
+  "filename": [
+   "path"
+  ],
+  "files": [
+   "extractor/cien",
+   "extractor/civitai",
+   "extractor/kemono",
+   "extractor/patreon",
+   "extractor/pawchive",
+   "extractor/tw6"
+  ],
+  "filesize-max": [
+   "downloader/http",
+   "ytdl"
+  ],
+  "filesize-min": [
+   "downloader/http",
+   "ytdl"
+  ],
+  "filter": [
+   "extractor/philomena",
+   "extractor/twibooru"
+  ],
+  "filter_id": [
+   "extractor/philomena"
+  ],
+  "filters": [
+   "extractor/skeb"
+  ],
+  "filters-environment": [
+   "__init__"
+  ],
+  "flash": [
+   "extractor/newgrounds"
+  ],
+  "flat": [
+   "extractor/deviantart"
+  ],
+  "folders": [
+   "extractor/deviantart"
+  ],
+  "follow": [
+   "job"
+  ],
+  "follow-symlinks": [
+   "__init__"
+  ],
+  "format": [
+   "extractor/cosmos",
+   "extractor/hitomi",
+   "extractor/iwara",
+   "extractor/joyreactor",
+   "extractor/khinsider",
+   "extractor/newgrounds",
+   "extractor/redgifs",
+   "extractor/rule34xyz",
+   "extractor/schalenetwork",
+   "extractor/tenor",
+   "extractor/unsplash",
+   "extractor/wikimedia",
+   "extractor/xasiat",
+   "ytdl"
+  ],
+  "format-images": [
+   "extractor/patreon"
+  ],
+  "format-operator-dot": [
+   "__init__"
+  ],
+  "format-separator": [
+   "__init__"
+  ],
+  "formats": [
+   "extractor/ao3",
+   "extractor/deviantart",
+   "extractor/fansly"
+  ],
+  "forward-cookies": [
+   "downloader/ytdl"
+  ],
+  "full-series": [
+   "extractor/pixiv"
+  ],
+  "fullsize": [
+   "extractor/xfolio"
+  ],
+  "generic": [
+   "extractor/ytdl"
+  ],
+  "generic-category": [
+   "extractor/ytdl"
+  ],
+  "geo-bypass": [
+   "extractor/common"
+  ],
+  "gif": [
+   "extractor/luscious",
+   "extractor/reactor"
+  ],
+  "gifs": [
+   "extractor/arcalive",
+   "extractor/sexcom",
+   "extractor/weibo"
+  ],
+  "globals": [
+   "__init__"
+  ],
+  "gp": [
+   "extractor/exhentai"
+  ],
+  "group": [
+   "extractor/deviantart"
+  ],
+  "headers": [
+   "downloader/http",
+   "extractor/common",
+   "extractor/urlshortener"
+  ],
+  "host": [
+   "extractor/oauth",
+   "server"
+  ],
+  "http-metadata": [
+   "downloader/http",
+   "job"
+  ],
+  "humor": [
+   "extractor/steamgriddb"
+  ],
+  "id-max": [
+   "extractor/reddit"
+  ],
+  "id-min": [
+   "extractor/reddit"
+  ],
+  "image-filter": [
+   "job"
+  ],
+  "image-range": [
+   "job"
+  ],
+  "image-revisions": [
+   "extractor/wikimedia"
+  ],
+  "image-unique": [
+   "job"
+  ],
+  "include": [
+   "extractor/common",
+   "extractor/pixiv"
+  ],
+  "info": [
+   "extractor/flickr"
+  ],
+  "init": [
+   "job"
+  ],
+  "inline": [
+   "extractor/pillowfort",
+   "extractor/tumblr"
+  ],
+  "input": [
+   "extractor/common"
+  ],
+  "input-files": [
+   "__init__"
+  ],
+  "intermediary": [
+   "extractor/deviantart"
+  ],
+  "jinja": [
+   "formatter"
+  ],
+  "journals": [
+   "extractor/deviantart"
+  ],
+  "jsonl": [
+   "job"
+  ],
+  "jwt": [
+   "extractor/deviantart"
+  ],
+  "key": [
+   "server"
+  ],
+  "keywords": [
+   "job"
+  ],
+  "keywords-default": [
+   "path"
+  ],
+  "keywords-eval": [
+   "job"
+  ],
+  "keywords-global": [
+   "job"
+  ],
+  "lang": [
+   "extractor/mangadex",
+   "extractor/mangafire",
+   "extractor/mangareader"
+  ],
+  "languages": [
+   "extractor/steamgriddb"
+  ],
+  "layout": [
+   "extractor/furaffinity"
+  ],
+  "like": [
+   "extractor/vipergirls"
+  ],
+  "likes": [
+   "extractor/weibo"
+  ],
+  "limit": [
+   "extractor/reddit",
+   "extractor/twitter",
+   "extractor/wikimedia"
+  ],
+  "limits": [
+   "extractor/exhentai"
+  ],
+  "limits-action": [
+   "extractor/exhentai"
+  ],
+  "livephoto": [
+   "extractor/bilibili",
+   "extractor/weibo"
+  ],
+  "locked": [
+   "extractor/twitter"
+  ],
+  "log": [
+   "output"
+  ],
+  "logging": [
+   "ytdl"
+  ],
+  "logout": [
+   "extractor/twitter"
+  ],
+  "loop": [
+   "extractor/facebook"
+  ],
+  "lsd": [
+   "extractor/instagram"
+  ],
+  "mature": [
+   "extractor/deviantart"
+  ],
+  "max-posts": [
+   "extractor/artstation",
+   "extractor/instagram",
+   "extractor/kemono",
+   "extractor/pawchive",
+   "extractor/pixiv"
+  ],
+  "max-rating": [
+   "extractor/whitekitten"
+  ],
+  "metadata": [
+   "extractor/bluesky",
+   "extractor/boosty",
+   "extractor/civitai",
+   "extractor/danbooru",
+   "extractor/deviantart",
+   "extractor/dynastyscans",
+   "extractor/e621",
+   "extractor/exhentai",
+   "extractor/fanbox",
+   "extractor/flickr",
+   "extractor/instagram",
+   "extractor/joyreactor",
+   "extractor/kemono",
+   "extractor/moebooru",
+   "extractor/onlyhaven",
+   "extractor/paheal",
+   "extractor/pawchive",
+   "extractor/pixiv",
+   "extractor/sizebooru",
+   "extractor/steamcommunity",
+   "extractor/wallhaven",
+   "extractor/weasyl",
+   "extractor/xenforo",
+   "extractor/zerochan"
+  ],
+  "metadata-bookmark": [
+   "extractor/pixiv"
+  ],
+  "metadata-extractor": [
+   "job"
+  ],
+  "metadata-http": [
+   "job"
+  ],
+  "metadata-parent": [
+   "job"
+  ],
+  "metadata-path": [
+   "job"
+  ],
+  "metadata-url": [
+   "job"
+  ],
+  "metadata-user": [
+   "extractor/twitter"
+  ],
+  "metadata-version": [
+   "job"
+  ],
+  "mode": [
+   "output"
+  ],
+  "module": [
+   "downloader/ytdl",
+   "extractor/tiktok",
+   "extractor/ytdl"
+  ],
+  "module-sources": [
+   "__init__"
+  ],
+  "modules": [
+   "__init__",
+   "extractor/behance"
+  ],
+  "morecomments": [
+   "extractor/reddit"
+  ],
+  "movies": [
+   "extractor/weibo"
+  ],
+  "mp4": [
+   "extractor/imgur"
+  ],
+  "mpv": [
+   "extractor/exhentai"
+  ],
+  "mtime": [
+   "downloader/http",
+   "ytdl"
+  ],
+  "mviews": [
+   "extractor/artstation"
+  ],
+  "netrc": [
+   "extractor/common"
+  ],
+  "notes": [
+   "extractor/booru"
+  ],
+  "nsfw": [
+   "extractor/civitai",
+   "extractor/steamgriddb"
+  ],
+  "num-to-str": [
+   "job"
+  ],
+  "offset": [
+   "extractor/fanbox",
+   "extractor/naverchzzk",
+   "extractor/tumblr",
+   "extractor/vk"
+  ],
+  "ondemand": [
+   "extractor/utils/twitter_transaction_id"
+  ],
+  "only": [
+   "extractor/reddit"
+  ],
+  "order": [
+   "extractor/itaku"
+  ],
+  "order-files": [
+   "extractor/instagram"
+  ],
+  "order-posts": [
+   "extractor/bellazon",
+   "extractor/danbooru",
+   "extractor/gelbooru",
+   "extractor/instagram",
+   "extractor/kemono",
+   "extractor/misskey",
+   "extractor/patreon",
+   "extractor/tiktok",
+   "extractor/vipergirls",
+   "extractor/xenforo"
+  ],
+  "order-revisions": [
+   "extractor/kemono",
+   "extractor/pawchive"
+  ],
+  "orderby": [
+   "extractor/inkbunny"
+  ],
+  "original": [
+   "extractor/deviantart",
+   "extractor/exhentai",
+   "extractor/hentainexus",
+   "extractor/kemono",
+   "extractor/pawchive",
+   "extractor/sofurry",
+   "extractor/tumblr"
+  ],
+  "outtmpl": [
+   "downloader/ytdl"
+  ],
+  "page-reverse": [
+   "extractor/common",
+   "extractor/foolslide",
+   "extractor/mangadex"
+  ],
+  "pagination": [
+   "extractor/deviantart",
+   "extractor/tumblr",
+   "extractor/zerochan"
+  ],
+  "parent": [
+   "job"
+  ],
+  "parent-directory": [
+   "extractor/reddit",
+   "job"
+  ],
+  "parent-metadata": [
+   "job"
+  ],
+  "parent-session": [
+   "job"
+  ],
+  "parent-skip": [
+   "job"
+  ],
+  "part": [
+   "downloader/common",
+   "ytdl"
+  ],
+  "part-directory": [
+   "downloader/common"
+  ],
+  "password": [
+   "extractor/chevereto",
+   "extractor/common",
+   "extractor/filester",
+   "extractor/gofile",
+   "extractor/koofr"
+  ],
+  "passwords": [
+   "extractor/poipiku"
+  ],
+  "path-convert": [
+   "path"
+  ],
+  "path-extended": [
+   "path"
+  ],
+  "path-metadata": [
+   "job"
+  ],
+  "path-remove": [
+   "path"
+  ],
+  "path-replace": [
+   "path"
+  ],
+  "path-restrict": [
+   "path"
+  ],
+  "path-strip": [
+   "path"
+  ],
+  "path-sub": [
+   "path"
+  ],
+  "path-subl": [
+   "path"
+  ],
+  "period": [
+   "extractor/civitai"
+  ],
+  "photos": [
+   "extractor/tiktok"
+  ],
+  "pinned": [
+   "extractor/instagram",
+   "extractor/reddit",
+   "extractor/twitter"
+  ],
+  "port": [
+   "extractor/oauth",
+   "server"
+  ],
+  "post-filter": [
+   "job"
+  ],
+  "post-range": [
+   "job"
+  ],
+  "post-unique": [
+   "job"
+  ],
+  "postprocess": [
+   "job"
+  ],
+  "postprocessor": [
+   "job"
+  ],
+  "postprocessor-options": [
+   "job"
+  ],
+  "postprocessors": [
+   "job"
+  ],
+  "posts": [
+   "extractor/foriio",
+   "extractor/tumblr"
+  ],
+  "previews": [
+   "extractor/artstation",
+   "extractor/deviantart",
+   "extractor/fansly",
+   "extractor/foriio",
+   "extractor/ganknow",
+   "extractor/instagram",
+   "extractor/pawchive",
+   "extractor/reddit",
+   "extractor/twitter"
+  ],
+  "private": [
+   "job"
+  ],
+  "pro-first": [
+   "extractor/artstation"
+  ],
+  "profile": [
+   "extractor/flickr"
+  ],
+  "progress": [
+   "__init__",
+   "downloader/http",
+   "downloader/ytdl"
+  ],
+  "proxy": [
+   "downloader/common",
+   "extractor/common"
+  ],
+  "proxy-env": [
+   "extractor/common"
+  ],
+  "public": [
+   "extractor/deviantart"
+  ],
+  "quality": [
+   "extractor/civitai",
+   "extractor/deviantart",
+   "extractor/webtoons"
+  ],
+  "quality-fallback": [
+   "extractor/civitai"
+  ],
+  "quality-videos": [
+   "extractor/civitai"
+  ],
+  "query-all": [
+   "extractor/szurubooru"
+  ],
+  "quote": [
+   "extractor/shimmie2"
+  ],
+  "quoted": [
+   "extractor/bellazon",
+   "extractor/bluesky",
+   "extractor/nitter",
+   "extractor/twitter",
+   "extractor/xenforo"
+  ],
+  "quoted-expand": [
+   "extractor/twitter"
+  ],
+  "rate": [
+   "downloader/http",
+   "ytdl"
+  ],
+  "ratelimit": [
+   "extractor/tumblr",
+   "extractor/twitter"
+  ],
+  "ratings": [
+   "extractor/mangadex"
+  ],
+  "raw-options": [
+   "ytdl"
+  ],
+  "reblogs": [
+   "extractor/mastodon",
+   "extractor/pillowfort",
+   "extractor/tumblr"
+  ],
+  "recursion": [
+   "extractor/reddit"
+  ],
+  "recursive": [
+   "extractor/aryion",
+   "extractor/cyberfile",
+   "extractor/gofile",
+   "extractor/koofr",
+   "extractor/pixeldrain"
+  ],
+  "redirects": [
+   "extractor/zerochan"
+  ],
+  "referer": [
+   "extractor/common"
+  ],
+  "refresh": [
+   "extractor/sankaku"
+  ],
+  "refresh-token": [
+   "extractor/deviantart",
+   "extractor/pixiv",
+   "extractor/reddit"
+  ],
+  "related": [
+   "extractor/pixiv"
+  ],
+  "renotes": [
+   "extractor/misskey"
+  ],
+  "replies": [
+   "extractor/mastodon",
+   "extractor/misskey",
+   "extractor/twitter"
+  ],
+  "replurk": [
+   "extractor/plurk"
+  ],
+  "reposts": [
+   "extractor/bluesky",
+   "extractor/erome"
+  ],
+  "request-interval": [
+   "extractor/gelbooru_v02"
+  ],
+  "retries": [
+   "downloader/http",
+   "downloader/ytdl",
+   "extractor/common"
+  ],
+  "retries-api": [
+   "extractor/twitter"
+  ],
+  "retry-codes": [
+   "downloader/http",
+   "extractor/common"
+  ],
+  "retweets": [
+   "extractor/nitter",
+   "extractor/twitter",
+   "extractor/weibo"
+  ],
+  "revisions": [
+   "extractor/kemono",
+   "extractor/pawchive"
+  ],
+  "root-api": [
+   "extractor/gelbooru_v02"
+  ],
+  "salt": [
+   "extractor/gofile"
+  ],
+  "sanity": [
+   "extractor/pixiv"
+  ],
+  "save-link-post-body": [
+   "extractor/postmill"
+  ],
+  "search-limit": [
+   "extractor/twitter"
+  ],
+  "search-pagination": [
+   "extractor/twitter"
+  ],
+  "search-results": [
+   "extractor/twitter"
+  ],
+  "search-stop": [
+   "extractor/twitter"
+  ],
+  "search-threshold": [
+   "extractor/twitter"
+  ],
+  "sections": [
+   "extractor/pinterest"
+  ],
+  "selftext": [
+   "extractor/reddit"
+  ],
+  "sent-requests": [
+   "extractor/skeb"
+  ],
+  "shorten": [
+   "output"
+  ],
+  "showmore": [
+   "extractor/twitter"
+  ],
+  "showreplies": [
+   "extractor/twitter"
+  ],
+  "signals-actions": [
+   "__init__"
+  ],
+  "signals-ignore": [
+   "__init__"
+  ],
+  "size": [
+   "extractor/twitter"
+  ],
+  "size-max": [
+   "extractor/flickr"
+  ],
+  "skip": [
+   "job",
+   "output",
+   "ytdl"
+  ],
+  "skip-filter": [
+   "job"
+  ],
+  "sleep": [
+   "job"
+  ],
+  "sleep-429": [
+   "downloader/http",
+   "extractor/common"
+  ],
+  "sleep-extractor": [
+   "job"
+  ],
+  "sleep-request": [
+   "extractor/common"
+  ],
+  "sleep-retries": [
+   "downloader/http",
+   "extractor/common"
+  ],
+  "sleep-skip": [
+   "job"
+  ],
+  "sort": [
+   "extractor/civitai",
+   "extractor/steamgriddb"
+  ],
+  "source": [
+   "extractor/exhentai",
+   "extractor/mangapark"
+  ],
+  "source-address": [
+   "extractor/common"
+  ],
+  "split": [
+   "extractor/instagram"
+  ],
+  "static": [
+   "extractor/steamgriddb"
+  ],
+  "static-videos": [
+   "extractor/instagram"
+  ],
+  "stories": [
+   "extractor/pinterest"
+  ],
+  "strategy": [
+   "extractor/booth",
+   "extractor/twitter"
+  ],
+  "styles": [
+   "extractor/steamgriddb"
+  ],
+  "subalbums": [
+   "extractor/weibo"
+  ],
+  "subcategories": [
+   "extractor/wikimedia"
+  ],
+  "subfolders": [
+   "extractor/deviantart"
+  ],
+  "subtitles": [
+   "extractor/tiktok"
+  ],
+  "svg": [
+   "extractor/philomena",
+   "extractor/twibooru"
+  ],
+  "tags": [
+   "extractor/booru",
+   "extractor/e621",
+   "extractor/exhentai",
+   "extractor/pixiv",
+   "extractor/sankaku",
+   "extractor/schalenetwork"
+  ],
+  "tags-blacklist": [
+   "job"
+  ],
+  "tags-whitelist": [
+   "job"
+  ],
+  "text": [
+   "extractor/fantia",
+   "extractor/weibo"
+  ],
+  "text-posts": [
+   "extractor/mastodon",
+   "extractor/misskey"
+  ],
+  "text-tweets": [
+   "extractor/twitter"
+  ],
+  "threads": [
+   "extractor/discord"
+  ],
+  "threshold": [
+   "extractor/danbooru"
+  ],
+  "thumbnails": [
+   "extractor/skeb",
+   "extractor/webtoons"
+  ],
+  "tiktok-range": [
+   "extractor/tiktok"
+  ],
+  "timeout": [
+   "downloader/http",
+   "downloader/ytdl",
+   "extractor/common",
+   "server"
+  ],
+  "tlds": [
+   "extractor/bunkr"
+  ],
+  "tls12": [
+   "extractor/common"
+  ],
+  "token": [
+   "extractor/civitai",
+   "extractor/discord",
+   "extractor/fansly",
+   "extractor/ganknow",
+   "extractor/schalenetwork",
+   "extractor/szurubooru"
+  ],
+  "transform": [
+   "extractor/directlink",
+   "extractor/twitter"
+  ],
+  "truststore": [
+   "extractor/common"
+  ],
+  "tweet-endpoint": [
+   "extractor/twitter"
+  ],
+  "twitpic": [
+   "extractor/twitter"
+  ],
+  "ugoira": [
+   "extractor/danbooru",
+   "extractor/pixiv"
+  ],
+  "unavailable": [
+   "extractor/twitter"
+  ],
+  "unique": [
+   "extractor/twitter"
+  ],
+  "units": [
+   "output"
+  ],
+  "untagged": [
+   "extractor/steamgriddb"
+  ],
+  "url": [
+   "extractor/booru"
+  ],
+  "url-metadata": [
+   "job"
+  ],
+  "urls": [
+   "extractor/flickr"
+  ],
+  "user-agent": [
+   "extractor/common",
+   "extractor/reddit"
+  ],
+  "user-agent-oauth": [
+   "extractor/reddit"
+  ],
+  "user-cache": [
+   "extractor/instagram"
+  ],
+  "user-id": [
+   "extractor/gelbooru_v02"
+  ],
+  "useragent": [
+   "extractor/wikimedia"
+  ],
+  "username": [
+   "extractor/common",
+   "extractor/oauth",
+   "extractor/szurubooru"
+  ],
+  "users": [
+   "extractor/twitter"
+  ],
+  "v1": [
+   "extractor/e621"
+  ],
+  "validate": [
+   "downloader/http"
+  ],
+  "validate-html": [
+   "downloader/http"
+  ],
+  "verify": [
+   "downloader/http",
+   "downloader/ytdl",
+   "extractor/common"
+  ],
+  "version-metadata": [
+   "job"
+  ],
+  "videos": [
+   "extractor/artstation",
+   "extractor/blogger",
+   "extractor/bluesky",
+   "extractor/boosty",
+   "extractor/cgcosplay",
+   "extractor/facebook",
+   "extractor/flickr",
+   "extractor/foriio",
+   "extractor/instagram",
+   "extractor/itaku",
+   "extractor/joyreactor",
+   "extractor/naverblog",
+   "extractor/nitter",
+   "extractor/pinterest",
+   "extractor/reddit",
+   "extractor/sankakucomplex",
+   "extractor/smugmug",
+   "extractor/tiktok",
+   "extractor/twitter",
+   "extractor/vsco",
+   "extractor/weibo"
+  ],
+  "wait-min": [
+   "extractor/deviantart"
+  ],
+  "warn-images": [
+   "extractor/instagram"
+  ],
+  "warn-videos": [
+   "extractor/instagram"
+  ],
+  "warnings": [
+   "extractor/common"
+  ],
+  "wd": [
+   "extractor/instagram"
+  ],
+  "websites": [
+   "extractor/ytdl"
+  ],
+  "whitelist": [
+   "job"
+  ],
+  "whitelist-tags": [
+   "job"
+  ],
+  "width": [
+   "extractor/bbc"
+  ],
+  "write-pages": [
+   "extractor/common"
+  ],
+  "ytdl": [
+   "extractor/tiktok"
+  ],
+  "zip": [
+   "extractor/clonr",
+   "extractor/dankefuerslesen",
+   "extractor/pixeldrain"
+  ]
+ },
+ "ambiguous": [
+  "generic",
+  "recursive",
+  "ytdl"
+ ],
+ "sites": [
+  "2ch",
+  "2chan",
+  "2chen",
+  "35photo",
+  "4archive",
+  "4chan",
+  "4chanarchives",
+  "4plebs",
+  "500px",
+  "8chan",
+  "8kun",
+  "8muses",
+  "94chan",
+  "Danbooru",
+  "E621",
+  "IMHentai",
+  "Nijie",
+  "acidimg",
+  "adultempire",
+  "adultphotosets",
+  "aethy",
+  "agnph",
+  "ahottie",
+  "aibooru",
+  "allgirlbooru",
+  "allporncomic",
+  "animepictures",
+  "ao3",
+  "arcalive",
+  "architizer",
+  "archivedmoe",
+  "archiveofsins",
+  "arena",
+  "artfight",
+  "artstation",
+  "aryion",
+  "atfbooru",
+  "atfforum",
+  "audiochan",
+  "azurlanewiki",
+  "b4k",
+  "bakashots",
+  "baraag",
+  "batcave",
+  "bbc",
+  "bbw-chan",
+  "bcbnsfw",
+  "behance",
+  "bellazon",
+  "bilibili",
+  "bitly",
+  "blacktowhite",
+  "blep",
+  "blogger",
+  "blogspot",
+  "bluesky",
+  "booru",
+  "booruvar",
+  "boosty",
+  "booth",
+  "bulbapedia",
+  "bunkr",
+  "candybooru",
+  "cara",
+  "catbox",
+  "celebforum",
+  "cgcosplay",
+  "chelseacrew",
+  "chevereto",
+  "chzzk",
+  "cien",
+  "civitai",
+  "clonr",
+  "comedywildlifephoto",
+  "comicartfans",
+  "comicvine",
+  "coomer",
+  "coomerfans",
+  "coomerparty",
+  "cosmos",
+  "cosplayrule34",
+  "cyberdrop",
+  "cyberfile",
+  "danbooru",
+  "dandadan",
+  "dankefuerslesen",
+  "darkwanderer",
+  "dcinside",
+  "derpibooru",
+  "desuarchive",
+  "deviantart",
+  "directlink",
+  "discord",
+  "drawfriends",
+  "dynastyscans",
+  "e621",
+  "e926",
+  "endchan",
+  "eporner",
+  "erome",
+  "everia",
+  "exhentai",
+  "facebook",
+  "fanbox",
+  "fandom",
+  "fansly",
+  "fantia",
+  "fapachi",
+  "fapello",
+  "fappic",
+  "fashionnova",
+  "fastpic",
+  "febri",
+  "fikfap",
+  "filester",
+  "fireden",
+  "fitnakedgirls",
+  "flickr",
+  "floofgens",
+  "foolfuuka",
+  "foolslide",
+  "foriio",
+  "framedsc",
+  "furaffinity",
+  "furbooru",
+  "furry34",
+  "ganknow",
+  "gelbooru",
+  "gelbooru_v01",
+  "gelbooru_v02",
+  "giantessbooru",
+  "girlsreleased",
+  "girlswithmuscle",
+  "gofile",
+  "goonbox",
+  "gurochan",
+  "harvardlawnuremberg",
+  "hatenablog",
+  "hdoujin",
+  "hentai2read",
+  "hentaicosplay",
+  "hentaicosplays",
+  "hentaienvy",
+  "hentaiera",
+  "hentaifoundry",
+  "hentaifox",
+  "hentaihand",
+  "hentaihere",
+  "hentaiimg",
+  "hentainexus",
+  "hentairox",
+  "hentaizap",
+  "hiperdex",
+  "hitomi",
+  "hmofa",
+  "horne",
+  "hotleak",
+  "hypnohub",
+  "idolcomplex",
+  "illusioncardsbooru",
+  "imagebam",
+  "imagechest",
+  "imagefap",
+  "imagehost",
+  "imagepond",
+  "imageshack",
+  "imagetwist",
+  "imagevenue",
+  "imdb",
+  "imgadult",
+  "imgbb",
+  "imgbox",
+  "imgclick",
+  "imgdrive",
+  "imglike",
+  "imgpile",
+  "imgpv",
+  "imgspice",
+  "imgth",
+  "imgur",
+  "imhentai",
+  "imxto",
+  "imxtw",
+  "inkbunny",
+  "instagram",
+  "issuu",
+  "itaku",
+  "iwara",
+  "joyreactor",
+  "jpgfish",
+  "jschan",
+  "kabeuchi",
+  "kagane",
+  "kaliscan",
+  "keenspot",
+  "kemono",
+  "kemonoparty",
+  "khinsider",
+  "koharu",
+  "kohlchan",
+  "kokonotsuba",
+  "komikcast",
+  "konachan",
+  "koofr",
+  "leakgallery",
+  "leftybooru",
+  "lensdump",
+  "lexica",
+  "lightbrd",
+  "lightroom",
+  "listal",
+  "livedoor",
+  "lofter",
+  "lolibooru",
+  "lolisafe",
+  "loungeunderwear",
+  "luscious",
+  "lynxchan",
+  "madokami",
+  "mangadex",
+  "mangafire",
+  "mangafox",
+  "mangafreak",
+  "mangahere",
+  "mangakakalot",
+  "manganato",
+  "manganelo",
+  "mangapark",
+  "mangaread",
+  "mangareader",
+  "mangataro",
+  "mangatown",
+  "mangayi",
+  "mangoxo",
+  "mariowiki",
+  "mastodon",
+  "mastodon.art",
+  "mastodon.social",
+  "mediawiki",
+  "mgewiki",
+  "mgrenders",
+  "michaelscameras",
+  "misskey",
+  "misskey.art",
+  "misskey.design",
+  "misskey.io",
+  "mixdrop",
+  "modcloth",
+  "moebooru",
+  "motherless",
+  "myfigurecollection",
+  "myhentaigallery",
+  "myportfolio",
+  "natomanga",
+  "naver",
+  "naver-blog",
+  "naver-chzzk",
+  "naver-webtoon",
+  "naverwebtoon",
+  "nelomanga",
+  "newgrounds",
+  "nhentai",
+  "nijie",
+  "nitter",
+  "nitter.net",
+  "nitter.space",
+  "nitter.tiekoetter",
+  "nozomi",
+  "nozrip",
+  "nsfwalbum",
+  "nudostar",
+  "nudostarforum",
+  "ohpolly",
+  "okporn",
+  "omgmiamiswimwear",
+  "onlyhaven",
+  "paheal",
+  "palanq",
+  "patreon",
+  "pawchive",
+  "pawoo",
+  "pexels",
+  "philomena",
+  "pholder",
+  "photovogue",
+  "picarto",
+  "picazor",
+  "picstate",
+  "pictoa",
+  "piczel",
+  "pidgiwiki",
+  "pillowfort",
+  "pinterest",
+  "pinupgirlclothing",
+  "pixeldrain",
+  "pixhost",
+  "pixiv",
+  "pixiv-novel",
+  "pixnet",
+  "plurk",
+  "poipiku",
+  "ponybooru",
+  "poringa",
+  "porngifpic",
+  "pornhub",
+  "pornimage",
+  "pornpics",
+  "pornreactor",
+  "pornstarstube",
+  "postimg",
+  "postmill",
+  "postype",
+  "prequelfanart",
+  "putmega",
+  "raddle",
+  "raidlondon",
+  "rawkuma",
+  "rbt",
+  "reactor",
+  "realbooru",
+  "reddit",
+  "redgifs",
+  "ricardoadacor",
+  "rule34",
+  "rule34hentai",
+  "rule34us",
+  "rule34vault",
+  "rule34xyz",
+  "s3ndpics",
+  "safebooru",
+  "saint",
+  "sakugabooru",
+  "sakuhentai",
+  "sankaku",
+  "sankakucomplex",
+  "scatbooru",
+  "schalenetwork",
+  "schan",
+  "scrolller",
+  "seiga",
+  "senmanga",
+  "sexcom",
+  "shareimage",
+  "shimmie2",
+  "shopify",
+  "silverpic",
+  "simpcity",
+  "simplyhentai",
+  "sizebooru",
+  "skeb",
+  "slickpic",
+  "slideshare",
+  "smugloli",
+  "smugmug",
+  "snapchat",
+  "snootbooru",
+  "socialmediagirlsforum",
+  "sofurry",
+  "soundgasm",
+  "speakerdeck",
+  "steamcommunity",
+  "steamgriddb",
+  "sturdychan",
+  "subscribestar",
+  "sushi.ski",
+  "sxypix",
+  "szurubooru",
+  "tapas",
+  "tbib",
+  "tcbscans",
+  "tco",
+  "telegraph",
+  "tenor",
+  "thatpervert",
+  "thebarchive",
+  "thecollection",
+  "thecollectionS",
+  "thefap",
+  "thefappeningforum",
+  "thehentaiworld",
+  "thirsthub",
+  "tiktok",
+  "tistory",
+  "titsintops",
+  "tmohentai",
+  "topfaps",
+  "toyhouse",
+  "tumblr",
+  "tumblrgallery",
+  "tungsten",
+  "turbo",
+  "turboimagehost",
+  "tw6",
+  "twibooru",
+  "twitter",
+  "unique-vintage",
+  "unsplash",
+  "uploadir",
+  "urlgalleries",
+  "urlshortener",
+  "vanillarock",
+  "vanlifetrader",
+  "vichan",
+  "vidyapics",
+  "vidyart2",
+  "vipergirls",
+  "vipr",
+  "visuabusters",
+  "vk",
+  "vsco",
+  "wallhaven",
+  "wallpapercave",
+  "warosu",
+  "weasyl",
+  "webmshare",
+  "webtoons",
+  "weebcentral",
+  "weibo",
+  "whitekitten",
+  "whyp",
+  "wikiart",
+  "wikifeet",
+  "wikigg",
+  "wikimedia",
+  "wikimediacommons",
+  "wikispecies",
+  "windsorstore",
+  "xasiat",
+  "xbooru",
+  "xcancel",
+  "xenforo",
+  "xfolio",
+  "xhamster",
+  "xvideos",
+  "yandere",
+  "yiffverse",
+  "yourlesbians",
+  "zerochan"
+ ],
+ "hosts": {
+  "2ch": [
+   "2ch\\.(org|su|life|hk)"
+  ],
+  "2chan": [
+   "([\\w-]+)\\.2chan\\.net"
+  ],
+  "2chen": [
+   " ",
+   "(?:sturdychan\\.help|2chen\\.(?:moe|club))"
+  ],
+  "35photo": [
+   "(?:[a-z]+\\.)?35photo\\.pro"
+  ],
+  "4chan": [
+   "boards\\.4chan(?:nel)?\\.org"
+  ],
+  "500px": [
+   "(?:web\\.)?500px\\.com"
+  ],
+  "8chan": [
+   "8chan\\.(moe|s[te]|cc)"
+  ],
+  "8muses": [
+   "(?:comics\\.|www\\.)?8muses\\.com"
+  ],
+  "adultempire": [
+   "(?:www\\.)?adult(?:dvd)?empire\\.com"
+  ],
+  "adultphotosets": [
+   "(?:www\\.)?adultphotosets\\.best",
+   "(amateur-photo|hentai-pictures|(?:alternative|artistic|softcore|hardcore|lesbian)-photo-sets)"
+  ],
+  "agnph": [
+   " "
+  ],
+  "ahottie": [
+   "(?:www\\.)?ahottie\\.top"
+  ],
+  "allporncomic": [
+   "(?:www\\.)?allporncomic\\.com"
+  ],
+  "animepictures": [
+   "(?:www\\.)?anime\\-pictures\\.net"
+  ],
+  "ao3": [
+   "(?:www\\.)?a(?:rchiveofourown|o3)\\.(?:org|com|net)"
+  ],
+  "arcalive": [
+   "(?:www\\.)?arca\\.live"
+  ],
+  "arena": [
+   "(?:www\\.)?are\\.na"
+  ],
+  "artfight": [
+   "(?:www\\.)?artfight\\.net"
+  ],
+  "artstation": [
+   "(?:(?:[\\w-]+\\.)?artstation\\.com",
+   "(?:(?:www\\.)?artstation\\.com",
+   "(?:\\w+\\.)?artstation\\.com",
+   "(?:www\\.)?artstation\\.com"
+  ],
+  "aryion": [
+   "(?:www\\.)?aryion\\.com"
+  ],
+  "audiochan": [
+   "(?:www\\.)?audiochan\\.com"
+  ],
+  "batcave": [
+   "(?:www\\.)?batcave\\.biz"
+  ],
+  "bbc": [
+   "(?:www\\.)?bbc\\.co\\.uk"
+  ],
+  "behance": [
+   "(?:www\\.)?behance\\.net"
+  ],
+  "bellazon": [
+   "(?:www\\.)?bellazon\\.com"
+  ],
+  "bilibili": [
+   "(?:t\\.bilibili\\.com|(?:www\\.)?bilibili.com"
+  ],
+  "blogger": [
+   " ",
+   "[\\w-]+\\.blogspot\\.com"
+  ],
+  "bluesky": [
+   "(?:(?:www\\.)?(?:c|[fv]x)?bs[ky]y[ex]?\\.app|main\\.bsky\\.dev)"
+  ],
+  "booth": [
+   "(?:[\\w-]+\\.)?booth\\.pm",
+   "([\\w-]+\\.)booth\\.pm"
+  ],
+  "bunkr": [
+   "(?:bunkr:([^/?#]+)|(?:app\\.)?(bunkr+\\.(?:s[kiux]|c[irx]|fi|p[hks]|ru|l[av]|is|to|a[cx]|by|black|cat|media|red|site|ws|org)))",
+   "(?:bunkr:([^/?#]+)|(?:app\\.)?(bunkr+\\.\\w+))",
+   "bunkr\\.ac|bunkr\\.by|bunkr\\.ci|bunkr\\.cr|bunkr\\.cx|bunkr\\.fi|bunkr\\.lv|bunkr\\.ph|bunkr\\.pk|bunkr\\.ps|bunkr\\.si|bunkr\\.sk|bunkr\\.sx|bunkr\\.ws|bunkr\\.black|bunkr\\.red|bunkr\\.media|bunkr\\.site",
+   "bunkr\\.ax|bunkr\\.cat|bunkr\\.ru|bunkrr\\.ru|bunkr\\.su|bunkrr\\.su|bunkr\\.la|bunkr\\.is|bunkr\\.to",
+   "cdn\\d*\\.bunkr\\.ru()()"
+  ],
+  "cara": [
+   "(?:www\\.)?cara\\.app"
+  ],
+  "catbox": [
+   "(?:files|litter|de)\\.catbox\\.moe",
+   "(?:www\\.)?catbox\\.moe"
+  ],
+  "cgcosplay": [
+   " ",
+   "(?:www\\.)?cgcosplay\\.org"
+  ],
+  "chevereto": [
+   " ",
+   "(?:www\\.)?imglike\\.com",
+   "(?:www\\.)?jpe?g\\d?\\.(?:cr|su|pet|fish(?:ing)?|church)",
+   "(?:www\\.)?putme(?:ga\\.com|\\.ga)"
+  ],
+  "cien": [
+   "ci-en\\.(?:net|dlsite\\.com)"
+  ],
+  "civitai": [
+   "civitai\\.(?:red|com)"
+  ],
+  "clonr": [
+   "(?:www\\.)?clonr\\.co"
+  ],
+  "comedywildlifephoto": [
+   "(?:www\\.)?comedywildlifephoto\\.com"
+  ],
+  "comicartfans": [
+   "(?i)(?:www\\.)?comicartfans\\.com"
+  ],
+  "common": [
+   " "
+  ],
+  "coomerfans": [
+   " ",
+   "(?:www\\.)?coomerfans\\.com"
+  ],
+  "cosmos": [
+   "(?:www\\.)?cosmos\\.so"
+  ],
+  "cosplayrule34": [
+   "(?:www\\.)?cosplayrule34\\.com(?:"
+  ],
+  "cyberdrop": [
+   "(?:www\\.)?cyberdrop\\.(?:cr|me|to)"
+  ],
+  "cyberfile": [
+   "(?:www\\.)?cyberfile\\.me"
+  ],
+  "danbooru": [
+   " ",
+   "(?:(?:danbooru|hijiribe|sonohara|safebooru)\\.donmai\\.us|donmai\\.moe)",
+   "(?:safe\\.|general\\.)?aibooru\\.(?:online|download)"
+  ],
+  "dandadan": [
+   "(?:w(?:\\d+|ww)\\.)?dandadan\\.net"
+  ],
+  "dankefuerslesen": [
+   "(?:www\\.)?danke\\.moe"
+  ],
+  "deviantart": [
+   "(?:(?:www\\.)?(?:fx)?deviantart\\.com",
+   "(?:(?:www\\.)?deviantart\\.com",
+   "(?:www\\.)?deviantart\\.com"
+  ],
+  "directlink": [
+   "(?i)(?P<domain>[^/?#]+)"
+  ],
+  "dynastyscans": [
+   "(?:www\\.)?dynasty-scans\\.com"
+  ],
+  "e621": [
+   " ",
+   "e621\\.(?:cc",
+   "e621\\.(?:net|cc)"
+  ],
+  "eporner": [
+   "(?:www\\.)?eporner\\.com"
+  ],
+  "erome": [
+   "(?:www\\.|[a-z]{2}\\.)?erome\\.com"
+  ],
+  "exhentai": [
+   "(e[x-]|g\\.e-)hentai\\.org",
+   "(e[x-]|g\\.e-)hentai\\.org(?:"
+  ],
+  "facebook": [
+   "(?:[\\w-]+\\.)?facebook\\.com"
+  ],
+  "fanbox": [
+   "(?:(?!www\\.)([\\w-]+)\\.fanbox\\.cc|(?:www\\.)?fanbox\\.cc",
+   "(?:www\\.)?fanbox\\.cc",
+   "(?:www\\.)?pixiv\\.net"
+  ],
+  "fansly": [
+   "(?:www\\.)?fansly\\.com"
+  ],
+  "fantia": [
+   "(?:www\\.)?fantia\\.jp"
+  ],
+  "fapachi": [
+   "(?:www\\.)?fapachi\\.com"
+  ],
+  "fapello": [
+   "(?:www\\.)?fapello\\.(?:com|su)"
+  ],
+  "febri": [
+   "(?:www\\.)?febri\\.jp"
+  ],
+  "fikfap": [
+   "(?:www\\.)?fikfap\\.com"
+  ],
+  "filester": [
+   "(?:www\\.)?filester\\.(?:me|s[hi]|gg)"
+  ],
+  "fitnakedgirls": [
+   "(?:www\\.)?fitnakedgirls\\.com"
+  ],
+  "flickr": [
+   "(?:(?:(?:www\\.|secure\\.|m\\.)?flickr\\.com",
+   "(?:www\\.|secure\\.|m\\.)?flickr\\.com"
+  ],
+  "foolfuuka": [
+   " ",
+   "(?:archive\\.)?4plebs\\.org",
+   "(?:rbt\\.asia|(?:archive\\.)?rebeccablacktech\\.com)",
+   "(?:www\\.)?archiveofsins\\.com",
+   "arch\\.b4k\\.(?:dev|co)"
+  ],
+  "foolslide": [
+   " "
+  ],
+  "foriio": [
+   "(?:www\\.)?fori(?:io\\.com|\\.io)"
+  ],
+  "framedsc": [
+   "(?:cdn\\.|www\\.)?framedsc.com"
+  ],
+  "furaffinity": [
+   "(?:www\\.|sfw\\.)?(?:f[ux]|f?xfu)raffinity\\.net"
+  ],
+  "furry34": [
+   "(?:www\\.)?furry34\\.com"
+  ],
+  "ganknow": [
+   "(?:www\\.)?ganknow\\.com"
+  ],
+  "gelbooru": [
+   "(?:www\\.)?gelbooru\\.com"
+  ],
+  "gelbooru_v01": [
+   " "
+  ],
+  "gelbooru_v02": [
+   " ",
+   "(?:www\\.)?rule34\\.xxx"
+  ],
+  "generic": [
+   "(?i)(?P<generic>g(?:eneric)?:)"
+  ],
+  "girlsreleased": [
+   "(?:www\\.)?girlsreleased\\.com"
+  ],
+  "girlswithmuscle": [
+   "(?:www\\.)?girlswithmuscle\\.com"
+  ],
+  "gofile": [
+   "(?:www\\.)?gofile\\.io"
+  ],
+  "goonbox": [
+   "(?:www\\.)?goonbox\\.cr"
+  ],
+  "hatenablog": [
+   "(?:hatenablog:([^/?#]+)|([\\w-]+\\.(?:hatenablog\\.(?:com|jp)|hatenadiary\\.com|hateblo\\.jp)))"
+  ],
+  "hdoujin": [
+   "(?:www\\.)?(hdoujin\\.(?:org|net))"
+  ],
+  "hentai2read": [
+   "(?:www\\.)?hentai2read\\.com"
+  ],
+  "hentaicosplays": [
+   " ",
+   "(?:\\w\\w\\.)?hentai-cosplays?(?:-xxx)?\\.com",
+   "(?:\\w\\w\\.)?hentai-img(?:-xxx)?\\.com",
+   "(?:\\w\\w\\.)?porn-images?(?:-xxx)?\\.com"
+  ],
+  "hentaifoundry": [
+   "()?(?:www\\.)?hentai-foundry\\.com",
+   "()?(?:www\\.|pictures\\.)?hentai-foundry\\.com"
+  ],
+  "hentaihand": [
+   "(?:www\\.)?hentaihand\\.com",
+   "(?i)(?:www\\.)?hentaihand\\.com"
+  ],
+  "hentaihere": [
+   "(?:www\\.)?hentaihere\\.com"
+  ],
+  "hentainexus": [
+   "(?i)(?:www\\.)?hentainexus\\.com",
+   "(?i)(?:www\\.)?hentainexus\\.com(?:"
+  ],
+  "hiperdex": [
+   "((?:www\\.)?(?:1st)?hiper(?:dex|toon)\\d?\\.(?:com|net|info|top))"
+  ],
+  "hotleak": [
+   "(?:www\\.)?hotleak\\.vip"
+  ],
+  "idolcomplex": [
+   "(?:(?:www\\.)?idol|i(?:dol|api)\\.sankaku)complex\\.com(?:"
+  ],
+  "imagebam": [
+   "(?:\\w+\\.)?imagebam\\.com",
+   "(?:www\\.)?imagebam\\.com"
+  ],
+  "imagechest": [
+   "(?:www\\.)?imgchest\\.com"
+  ],
+  "imagefap": [
+   "(?:www\\.|beta\\.)?imagefap\\.com"
+  ],
+  "imagehosts": [
+   "((?:www\\.)?acidimg\\.cc",
+   "((?:www\\.)?fastpic\\.org",
+   "((?:www\\.)?imgadult\\.com",
+   "((?:www\\.)?imgclick\\.net",
+   "((?:www\\.)?imgspice\\.com",
+   "((?:www\\.)?picstate\\.com",
+   "((?:www\\.)?turboimagehost\\.com",
+   "((?:www\\.|phun\\.)?image(?:twist|haha)\\.com",
+   "((?:www|img\\d+)\\.imagevenue\\.com",
+   "(?:www\\.)?((?:imx\\.to|img\\.yt)",
+   "(?:www\\.)?(?:postim(?:ages|g)|pixxxels)\\.(?:cc|org)",
+   "(?:www\\.)?(img(drive|taxi|wallet)\\.(?:com|net)",
+   "(?:www\\.)?(imx\\.(?:bz|tw)",
+   "(?:www\\.)?(imx\\.to",
+   "(?:www\\.)?imgpv\\.com",
+   "(?:www\\.)?pixhost\\.(?:cc|to|org)",
+   "(?:www\\.)?silverpic\\.(?:net|com)",
+   "(?:www\\.|img\\d+\\.)?fappic\\.com",
+   "(vipr\\.im"
+  ],
+  "imagepond": [
+   "(?:www\\.)?imagepond\\.net"
+  ],
+  "imageshack": [
+   "(?:www\\.)?imageshack\\.com"
+  ],
+  "imdb": [
+   "(?:www\\.)?imdb\\.com"
+  ],
+  "imgbb": [
+   "([\\w-]+)\\.imgbb\\.com"
+  ],
+  "imgbox": [
+   "(?:(?:www\\.|i\\.)?imgbox\\.com|images\\d+\\.imgbox\\.com",
+   "(?:www\\.)?imgbox\\.com"
+  ],
+  "imgpile": [
+   "(?:www\\.)?imgpile\\.com"
+  ],
+  "imgth": [
+   "(?:www\\.)?imgth\\.com"
+  ],
+  "imgur": [
+   "(?:www\\.|[im]\\.)?imgur\\.(?:com|io)"
+  ],
+  "imhentai": [
+   " ",
+   "(?:www\\.)?hentaienvy\\.com",
+   "(?:www\\.)?hentaiera\\.com",
+   "(?:www\\.)?hentaifox\\.com",
+   "(?:www\\.)?hentairox\\.com",
+   "(?:www\\.)?hentaizap\\.com",
+   "(?:www\\.)?imhentai\\.xxx"
+  ],
+  "inkbunny": [
+   "(?:www\\.)?inkbunny\\.net"
+  ],
+  "instagram": [
+   " ",
+   "(?:www\\.)?instagram\\.com"
+  ],
+  "iwara": [
+   "(?:www\\.|ecchi\\.)?iwara\\.(tv|ai)"
+  ],
+  "joyreactor": [
+   "joyreactor\\.c(om|c)"
+  ],
+  "jschan": [
+   " "
+  ],
+  "kagane": [
+   "(?:www\\.)?kagane\\.(?:si|cx|moe|net|to|org)"
+  ],
+  "keenspot": [
+   "(?!www\\.|forums\\.)([\\w-]+)\\.keenspot\\.com"
+  ],
+  "kemono": [
+   "(?:www\\.|beta\\.)?(kemono|coomer)\\.(cr|s[tu]|party)"
+  ],
+  "kokonotsuba": [
+   " ",
+   "boards\\.guro\\.(?:st|cx)?"
+  ],
+  "komikcast": [
+   " ",
+   "(?:www\\.)?komikcast\\d*\\.(?:l(?:i|a|ol)|com|cz|site|mo?e)"
+  ],
+  "koofr": [
+   "(?:(?:app\\.)?koofr\\.(?:net|eu)"
+  ],
+  "leakgallery": [
+   "(?:www\\.)?leakgallery\\.com"
+  ],
+  "lensdump": [
+   "(?:(?:i\\d?\\.)?lensdump\\.com|\\w\\.l3n\\.co)"
+  ],
+  "listal": [
+   "(?:www\\.)?listal\\.com"
+  ],
+  "livedoor": [
+   "(blog\\.livedoor\\.jp"
+  ],
+  "lofter": [
+   "(?:www\\.lofter\\.com",
+   "[\\w-]+\\.lofter\\.com"
+  ],
+  "lolisafe": [
+   " "
+  ],
+  "luscious": [
+   "(?:www\\.|members\\.)?luscious\\.net"
+  ],
+  "lynxchan": [
+   " ",
+   "bbw-chan\\.(?:link|nl)",
+   "endchan\\.(?:org|net|gg)"
+  ],
+  "mangadex": [
+   "(?:www\\.)?mangadex\\.(?:org|cc)"
+  ],
+  "mangafire": [
+   "(?:www\\.)?mangafire\\.to"
+  ],
+  "mangafox": [
+   "(?:www\\.|m\\.)?(?:fanfox\\.net|mangafox\\.me)"
+  ],
+  "mangafreak": [
+   "(?:ww[\\dw]\\.)?mangafreak\\.me"
+  ],
+  "mangahere": [
+   "(?:www\\.|m\\.)?mangahere\\.c[co]"
+  ],
+  "manganelo": [
+   " ",
+   "(?:www\\.)?mangakakalot\\.gg",
+   "(?:www\\.)?manganato\\.gg",
+   "(?:www\\.)?natomanga\\.com",
+   "(?:www\\.)?nelomanga\\.net"
+  ],
+  "mangapark": [
+   "(?:www\\.)?(?:(?:manga|comic|read)park\\.(?:com|net|org|me|io|to)|parkmanga\\.(?:com|net|org)|mpark\\.to)"
+  ],
+  "mangaread": [
+   "(?:www\\.)?mangaread\\.org"
+  ],
+  "mangareader": [
+   "(?:www\\.)?mangareader\\.to"
+  ],
+  "mangatown": [
+   "(?:www\\.)?mangatown\\.com"
+  ],
+  "mangayi": [
+   "(?:www\\.)?mangayi\\.com"
+  ],
+  "mangoxo": [
+   "(?:www\\.)?mangoxo\\.com"
+  ],
+  "mastodon": [
+   " (?:"
+  ],
+  "mgrenders": [
+   "([ah])\\.mg\\-renders\\.net"
+  ],
+  "misskey": [
+   " "
+  ],
+  "mixdrop": [
+   "(?:www\\.)?m[1i]?xdrop\\.(?:ag|com|net|top|bz|click)"
+  ],
+  "moebooru": [
+   " ",
+   "(?:www\\.)?sakugabooru\\.com",
+   "konachan\\.(?:com|net)"
+  ],
+  "motherless": [
+   "motherless\\.(?:xxx|com)"
+  ],
+  "myfigurecollection": [
+   "(?:www\\.)?myfigurecollection\\.net"
+  ],
+  "myportfolio": [
+   "(?:myportfolio:([^/]+)|(?!cdn\\.)([\\w-]+\\.myportfolio\\.com))"
+  ],
+  "newgrounds": [
+   "(?:(?:www\\.)?newgrounds\\.com",
+   "(?:www\\.)?newgrounds\\.com",
+   "([\\w-]+)\\.newgrounds\\.com"
+  ],
+  "nijie": [
+   " ",
+   "(?:www\\.)?horne\\.red",
+   "(?:www\\.)?nijie\\.info"
+  ],
+  "nitter": [
+   " ",
+   "(?:www\\.)?lightbrd\\.com",
+   "(?:www\\.)?nitter\\.net",
+   "(?:www\\.)?nitter\\.space",
+   "(?:www\\.)?nitter\\.tiekoetter\\.com",
+   "(?:www\\.)?xcancel\\.com"
+  ],
+  "noop": [
+   "(?i)noo?p$"
+  ],
+  "nsfwalbum": [
+   "(?:www\\.)?nsfwalbum\\.com"
+  ],
+  "nudostar": [
+   "(?:[a-z]{2}.)?nudostar\\.tv"
+  ],
+  "oauth": [
+   "oauth:mastodon:([^/?#]+)"
+  ],
+  "okporn": [
+   "(?:www\\.)?ok\\.porn"
+  ],
+  "onlyhaven": [
+   "(?:www\\.)?cum\\.st"
+  ],
+  "paheal": [
+   "(?:rule34|rule63|cosplay)\\.paheal\\.net"
+  ],
+  "patreon": [
+   " ",
+   "(?:www\\.)?patreon\\.com"
+  ],
+  "pawchive": [
+   "(?:www\\.)?pawchive\\.(?:pw|st)"
+  ],
+  "pexels": [
+   "(?:www\\.)?pexels\\.com"
+  ],
+  "philomena": [
+   " ",
+   "(?:www\\.)?derpibooru\\.org",
+   "(?:www\\.)?ponybooru\\.org"
+  ],
+  "pholder": [
+   "(?:www\\.)?pholder\\.com"
+  ],
+  "photovogue": [
+   "(?:www\\.)?vogue\\.com"
+  ],
+  "picazor": [
+   "(?:www\\.)?picazor\\.(com|one)"
+  ],
+  "pictoa": [
+   "(?:[\\w]+\\.)?pictoa\\.com(?:\\.de)?"
+  ],
+  "piczel": [
+   "(?:www\\.)?piczel\\.tv"
+  ],
+  "pinterest": [
+   "(?:\\w+\\.)?pinterest\\.[\\w.]+"
+  ],
+  "pixeldrain": [
+   "pixeldrain\\.(?:com|net)"
+  ],
+  "pixiv": [
+   "(?:(?:www\\.|touch\\.)?ph?ixiv\\.net",
+   "(?:www\\.)?pixivision\\.net",
+   "(?:www\\.|touch\\.)?ph?ixiv\\.net"
+  ],
+  "pixnet": [
+   "(?!www\\.)([\\w-]+)\\.pixnet.net",
+   "(?!www\\.)([\\w-]+)\\.pixnet.net()(?:"
+  ],
+  "plurk": [
+   "(?:www\\.)?plurk\\.com"
+  ],
+  "poringa": [
+   "(?:www\\.)?poringa\\.net"
+  ],
+  "porngifpic": [
+   "(?:[^/?#]+-)?([0-9a-f]{24})",
+   "(?:www\\.)?porngifpic\\.com"
+  ],
+  "pornhub": [
+   "(?:[\\w-]+\\.)?pornhub\\.com"
+  ],
+  "pornpics": [
+   "(?:www\\.)?pornpics\\.com(?:"
+  ],
+  "pornstarstube": [
+   "(?:www\\.)?pornstars\\.tube"
+  ],
+  "postmill": [
+   " ",
+   "(?:raddle\\.me|c32zjeghcp5tj3kb72pltz56piei66drc63vkhn5yixiyk4cmerrjtid\\.onion)"
+  ],
+  "postype": [
+   "(?:www\\.)?postype\\.com(?:"
+  ],
+  "rawkuma": [
+   " ",
+   "rawkuma\\.(?:net|com)"
+  ],
+  "reactor": [
+   " ",
+   "(?:[^/.]+\\.)?reactor\\.cc",
+   "(?:www\\.)?(?:pornreactor\\.cc|fapreactor.com)"
+  ],
+  "realbooru": [
+   " "
+  ],
+  "recursive": [
+   "r(?:ecursive)?:"
+  ],
+  "reddit": [
+   "((?:i|preview)\\.redd\\.it|i\\.reddituploads\\.com)",
+   "(?:(?:www\\.)?(?:\\w+\\.)?reddit\\.com",
+   "(?:www\\.)?(?:\\w+\\.)?reddit\\.com",
+   "(?:www\\.)?(?:\\w+\\.)?reddit\\.com((?:"
+  ],
+  "redgifs": [
+   "(?:(?:\\w+\\.)?redgifs\\.com",
+   "(?:\\w+\\.)?redgifs\\.com",
+   "(?:www\\.)?redgifs\\.com"
+  ],
+  "rule34xyz": [
+   "(?:www\\.)?rule34\\.(xyz|world)"
+  ],
+  "s3ndpics": [
+   "(?:www\\.)?s3nd\\.pics"
+  ],
+  "sakuhentai": [
+   "(?:www\\.)?sakuhentai\\.net"
+  ],
+  "sankaku": [
+   "(?:(?:chan|www|beta|black|white)\\.sankakucomplex\\.com|sankaku\\.app)(?:"
+  ],
+  "sankakucomplex": [
+   "(?:news|www)\\.sankakucomplex\\.com"
+  ],
+  "scatbooru": [
+   "(?:www\\.)?scatbooru\\.co\\.uk"
+  ],
+  "schalenetwork": [
+   "(?i)((?:niyaniya|shupogaki)\\.moe|(?:koharu|anchira|seia)\\.to|(?:hoshino)\\.one)"
+  ],
+  "scrolller": [
+   "(?:www\\.)?scrolller\\.com"
+  ],
+  "seiga": [
+   "(?:(?:seiga\\.|www\\.)?nicovideo\\.jp",
+   "(?:www\\.|(?:sp\\.)?seiga\\.)?nicovideo\\.jp"
+  ],
+  "sexcom": [
+   "(?:www\\.)?sex\\.com(?:"
+  ],
+  "shareimage": [
+   "(?:www\\.)?share-image\\.com"
+  ],
+  "shimmie2": [
+   " ",
+   "(?:www\\.)?bittersweetcandybowl\\.com",
+   "(?:www\\.)?prequeladventure\\.com"
+  ],
+  "shopify": [
+   " (?:",
+   "(?:[a-z]+\\.)?loungeunderwear\\.com",
+   "(?:www\\.)?chelseacrew\\.com",
+   "(?:www\\.)?fashionnova\\.com",
+   "(?:www\\.)?ohpolly\\.com",
+   "(?:www\\.)?omgmiamiswimwear\\.com",
+   "(?:www\\.)?raidlondon\\.com",
+   "(?:www\\.)?unique\\-vintage\\.com",
+   "(?:www\\.)?windsorstore\\.com"
+  ],
+  "simplyhentai": [
+   "(?:www\\.)?simply-hentai\\.com"
+  ],
+  "sizebooru": [
+   "(?:www\\.)?sizebooru\\.com"
+  ],
+  "slickpic": [
+   "([\\w-]+)\\.slickpic\\.com",
+   "([\\w-]+)\\.slickpic\\.com(?:"
+  ],
+  "slideshare": [
+   "(?:www\\.)?slideshare\\.net"
+  ],
+  "smugmug": [
+   "(?:smugmug:(?!album:)([^/]+)|([\\w-]+)\\.smugmug\\.com)",
+   "(?:smugmug:(?!album:)([^/]+)|([\\w-]+)\\.smugmug\\.com)((?:",
+   "(?:smugmug:(?!album:)([^/]+)|([\\w-]+)\\.smugmug\\.com)(?:",
+   "smugmug:album:([^:]+)$"
+  ],
+  "snapchat": [
+   "(?:www\\.)?snapchat\\.com"
+  ],
+  "sofurry": [
+   "(?:www\\.)?sofurry\\.com"
+  ],
+  "soundgasm": [
+   "(?:www\\.)?soundgasm\\.net"
+  ],
+  "speakerdeck": [
+   "(?:www\\.)?speakerdeck\\.com"
+  ],
+  "steamcommunity": [
+   "(?:www\\.)?steamcommunity.com"
+  ],
+  "steamgriddb": [
+   "(?:www\\.)?steamgriddb\\.com"
+  ],
+  "subscribestar": [
+   "(?:www\\.)?subscribestar\\.(com|art|adult)"
+  ],
+  "sxypix": [
+   "(?:www\\.)?sxypix\\.com"
+  ],
+  "szurubooru": [
+   " ",
+   "(?:www\\.)?visuabusters\\.com"
+  ],
+  "tcbscans": [
+   "(?:tcb(?:-backup\\.bihar-mirchi|scans)|(?:tcb)?onepiecechapters)\\.(?:com|me)"
+  ],
+  "telegraph": [
+   "(?:www\\.)??telegra\\.ph"
+  ],
+  "thefap": [
+   "(?:www\\.)?thefap\\.net"
+  ],
+  "thehentaiworld": [
+   " ",
+   "(?:www\\.)?thehentaiworld\\.com"
+  ],
+  "tiktok": [
+   "(?:(?:v[mt]\\.)?tiktok\\.com|(?:www\\.)?tiktok\\.com",
+   "(?:www\\.)?tiktokv?\\.com"
+  ],
+  "tistory": [
+   "(?!www\\.)([\\w-]+)\\.tistory\\.com",
+   "(?:cfile\\d+\\.\\w+\\.(?:tistory\\.com|daum\\.net)"
+  ],
+  "topfaps": [
+   "(?:www\\.)?topfaps\\.com"
+  ],
+  "toyhouse": [
+   "(?:(?:www\\.)?toyhou\\.se",
+   "(?:www\\.)?toyhou\\.se"
+  ],
+  "tumblr": [
+   "(?:tumblr:([^/]+)|(?:(?:www\\.)?tumblr\\.com",
+   "(?:www\\.)?tumblr\\.com"
+  ],
+  "tungsten": [
+   "(?:www\\.)?tungsten\\.run"
+  ],
+  "turbo": [
+   "(?:(?:www\\.)?turbo(?:vid)?\\.cr|saint\\d*\\.(?:su|pk|cr|to))"
+  ],
+  "tw6": [
+   "(?:www\\.)?tw6\\.jp"
+  ],
+  "twibooru": [
+   "(?:www\\.)?twibooru\\.org"
+  ],
+  "twitter": [
+   "(?:www\\.|mobile\\.)?(?:(?:[fv]x)?twitter|(?:fix(?:up|v))?x)\\.com"
+  ],
+  "urlgalleries": [
+   "(?:\\w+\\.)?urlgalleries\\.com"
+  ],
+  "urlshortener": [
+   " "
+  ],
+  "utils/twitter_transaction_id": [
+   " "
+  ],
+  "vanillarock": [
+   "(?:www\\.)?vanilla-rock\\.com"
+  ],
+  "vanlifetrader": [
+   "(?:www\\.)?vanlifetrader\\.com"
+  ],
+  "vichan": [
+   " ",
+   "smuglo(?:\\.li|li\\.net)"
+  ],
+  "vipergirls": [
+   "(?:www\\.)?(?:viper(?:(?:girls)?\\.to|bb\\.rocks|kats\\.eu|ohilia\\.art|proxy\\.org|vault\\.link)|planetviper\\.club)"
+  ],
+  "vk": [
+   "(?:www\\.|m\\.)?vk\\.(com|ru)"
+  ],
+  "vsco": [
+   "(?:www\\.)?vsco\\.co"
+  ],
+  "wallhaven": [
+   "(?:wallhaven\\.cc"
+  ],
+  "wallpapercave": [
+   "(?:www\\.)?wallpapercave\\.com"
+  ],
+  "warosu": [
+   "(?:www\\.)?warosu\\.org"
+  ],
+  "weasyl": [
+   "(?:www\\.)?weasyl.com"
+  ],
+  "webmshare": [
+   "(?:s\\d+\\.)?webmshare\\.com"
+  ],
+  "webtoons": [
+   "(?:www\\.)?webtoons\\.com"
+  ],
+  "weebcentral": [
+   "(?:www\\.)?weebcentral\\.com"
+  ],
+  "weibo": [
+   "(?:www\\.|m\\.)?weibo\\.c(?:om|n)"
+  ],
+  "whitekitten": [
+   "(?:www\\.)?whitekitten\\.art"
+  ],
+  "whyp": [
+   "(?:([^/?#]+-\\w+)|(\\d+)(?:",
+   "(?:www\\.)?whyp\\.it"
+  ],
+  "wikiart": [
+   "(?:www\\.)?wikiart\\.org"
+  ],
+  "wikifeet": [
+   "(?:(?:www\\.)?wikifeetx?|men\\.wikifeet)\\.com"
+  ],
+  "wikimedia": [
+   " ",
+   "(?:bulbapedia|archives)\\.bulbagarden\\.net",
+   "(?:www\\.)?mariowiki\\.com",
+   "(?:www\\.)?mediawiki\\.org",
+   "(?:www\\.)?mgewiki\\.moe",
+   "(?:www\\.)?pidgi\\.net",
+   "[\\w-]+\\.fandom\\.com",
+   "[a-z]{2,}\\.wik(?:i(?:pedia|quote|books|source|news|versity|data|voyage)|tionary)\\.org",
+   "\\w+\\.wiki\\.gg"
+  ],
+  "xasiat": [
+   "(?:www\\.)?xasiat\\.com((?:"
+  ],
+  "xenforo": [
+   " ",
+   "(?:www\\.)?allthefallen\\.moe",
+   "(?:www\\.)?blacktowhite\\.net",
+   "(?:www\\.)?celebforum\\.(?:cc|to)",
+   "(?:www\\.)?darkwanderer\\.net",
+   "(?:www\\.)?nudostar\\.com",
+   "(?:www\\.)?simpcity\\.(?:cr|su)",
+   "(?:www\\.)?thefappeningblog\\.com",
+   "(?:www\\.)?titsintops\\.com"
+  ],
+  "xfolio": [
+   "xfolio\\.jp(?:"
+  ],
+  "xhamster": [
+   "((?:[\\w-]+\\.)?xhamster(?:\\d?\\.(?:com|one|desi)|\\.porncache\\.net))"
+  ],
+  "xvideos": [
+   "(?:www\\.)?xvideos\\.com"
+  ],
+  "yiffverse": [
+   "(?:www\\.)?yiffverse\\.com"
+  ],
+  "yourlesbians": [
+   "(?:www\\.)?yourlesbians\\.com"
+  ],
+  "ytdl": [
+   "ytdl:(.*)"
+  ],
+  "zerochan": [
+   "(?:www\\.)?zerochan\\.net"
+  ]
+ }
+}

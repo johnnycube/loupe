@@ -20,7 +20,7 @@ linters:
       # linter was adopted. This list may only shrink — remove a name once the
       # function has been split, never add one.
       - linters: [gocognit]
-        text: 'func `(handleCollections|handleCollectionMember|handleNext|runImport|redditPreview|bestRedditRes|parseDump|buildConfigArgs|guard|handleSources|handleSourceUpdate|versionInfo)`'
+        text: 'func `(handleCollections|handleCollectionMember|handleNext|runImport|redditPreview|bestRedditRes|parseDump|guard|handleSources|handleSourceUpdate|versionInfo)`'
       - linters: [funlen]
         path: main\.go
         text: "Function '(main|handleCollections|handleSources|runImport)'"

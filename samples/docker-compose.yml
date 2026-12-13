@@ -18,7 +18,9 @@ services:
       - "127.0.0.1:8787:8787"
     volumes:
       - loupe-data:/app/data
-      # Global gallery-dl config (credentials, cookies, rate limits) — optional:
+      # Global gallery-dl config (credentials, cookies, rate limits) — optional.
+      # Config files for single sources go into the same folder; the web UI can
+      # only name files in there:
       # - ./gallery-dl:/app/.config/gallery-dl:ro
     # environment:
     #   LOUPE_POLL_MINUTES: 15

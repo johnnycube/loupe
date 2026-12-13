@@ -25,6 +25,10 @@ what it does and how it's deployed.
 
 - `main.go` — config (env vars, `LOUPE_` prefix), gallery-dl invocation,
   polling, all HTTP handlers. `main_test.go` covers it.
+- `gdlconfig.go` — check of gallery-dl configs from the web, config file folder,
+  `-c` arguments. `gdlconfig_test.go` covers it. `gdlsites.go` and
+  `testdata/gallery-dl-options.json` hold the names in the gallery-dl version the
+  Dockerfile pins.
 - `embed.go` — serves the embedded UI (`//go:embed all:frontend/build`).
 - `internal/repo/` — storage interface + per-engine adapters.
 - `internal/db/{sqlite,postgres,mysql}/` — sqlc-generated; never edit
@@ -49,6 +53,9 @@ what it does and how it's deployed.
 - Mutating API endpoints are POST-only behind the `guard` middleware
   (JSON Content-Type + Host/Origin checks); new endpoints must follow it.
 - Item URLs/metadata come from remote sites via gallery-dl: treat as untrusted.
+- Nothing from the web reaches gallery-dl unchecked: configs go through
+  `webConfig`, config files through `configFilePath`, all at run time. Before adding an option to the allowlist,
+  follow its value in gallery-dl's source (docs/web-configs.md says how).
 - `.github/workflows/release.yml` cuts a patch release when the Dockerfile's
   `ARG GALLERY_DL_VERSION=` or `ffmpeg=` pin changes on main and check + Docker
   have passed on that commit, unless unreleased

@@ -31,7 +31,7 @@ SQLC_VERSION ?= v1.31.1
 load-env = if [ -f .env ]; then set -a; . ./.env; set +a; fi;
 
 .PHONY: help tools fmt lint test test-race vet cover audit check-fast check \
-        run dev db-up db-down import sqlc build build-frontend clean clean-data
+        run dev db-up db-down import sqlc gallery-dl-names build build-frontend clean clean-data
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -70,11 +70,12 @@ cover: ## Go coverage; fails if the total (generated sqlc code excluded) is belo
 	  echo "coverage: $${total}% (COVER_MIN=$(COVER_MIN)%)"; \
 	  if [ "$$total" -lt "$(COVER_MIN)" ]; then echo "coverage is below COVER_MIN"; exit 1; fi
 
-audit: ## Vulnerabilities (Go + npm), tidy module graph, leaked secrets
+audit: ## Vulnerabilities (Go + npm), tidy module graph, leaked secrets, options of the pinned gallery-dl
 	govulncheck ./...
 	go mod tidy -diff
 	cd frontend && npm audit --audit-level=high
 	gitleaks git --no-banner --redact .
+	scripts/gallery-dl-names.py --check
 
 check-fast: ## Before every commit: lint + the Go suite without the race detector
 	$(MAKE) lint
@@ -102,6 +103,9 @@ import: ## Import a legacy store.json into the configured DB (sources .env)
 
 sqlc: ## Regenerate the sqlc query code
 	go run github.com/sqlc-dev/sqlc/cmd/sqlc@$(SQLC_VERSION) generate
+
+gallery-dl-names: ## Rewrite the site and option names after a look at the pinned gallery-dl
+	scripts/gallery-dl-names.py
 
 # ---- build --------------------------------------------------------------------
 

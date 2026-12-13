@@ -27,8 +27,8 @@ what it does and how it's deployed.
   polling, all HTTP handlers. `main_test.go` covers it.
 - `gdlconfig.go` — check of gallery-dl configs from the web, config file folder,
   `-c` arguments. `gdlconfig_test.go` covers it. `gdlsites.go` and
-  `testdata/gallery-dl-options.json` hold the names in the gallery-dl version the
-  Dockerfile pins.
+  `testdata/gallery-dl-options.json` are written by `make gallery-dl-names` from the
+  gallery-dl version the Dockerfile pins; `make audit` checks a new version.
 - `embed.go` — serves the embedded UI (`//go:embed all:frontend/build`).
 - `internal/repo/` — storage interface + per-engine adapters.
 - `internal/db/{sqlite,postgres,mysql}/` — sqlc-generated; never edit

@@ -221,6 +221,19 @@ source address of their choice, can a visitor make a login from the server's con
 go to another host, or come back in a form they can read? If so, leave it out. Pick
 the narrowest kind of value that works.
 
-A new gallery-dl version can give an allowed name a new meaning, so look through the
-changes to its options when the pin in the Dockerfile moves. `gdlsites.go` has the
-sites of the pinned version; new ones are refused until they are in it.
+A new gallery-dl version can give an allowed name a new meaning.
+`scripts/gallery-dl-names.py --check`, part of `make audit`, reads the source of the
+version pinned in the Dockerfile if that is not the one the names were written for.
+It fails when
+
+- an allowed option is read in a new place outside the site modules,
+- a site has the name of an option now,
+- a site has a new host pattern that fits names nobody wrote down, such as
+  `site\d?\.com`. If the module takes the host from the address, add the real names
+  to `siteHosts` in `gdlconfig.go`.
+
+It lists other new host patterns, and site modules that read an allowed option for
+the first time. Look there for modules that open an address taken from a response,
+too: the login must not go along to a host a visitor can name. Afterwards
+`make gallery-dl-names` writes the list of sites and the names the tests use anew.
+New sites are refused until then.

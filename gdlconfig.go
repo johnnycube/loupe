@@ -370,6 +370,7 @@ func configFilePath(name string) string {
 // one and receive the cookies and logins meant for the site. A host that looks like
 // the site has to be one of the names, or below one. Where the pattern combines
 // parts of names, only combinations known to be the site's are here.
+// scripts/gallery-dl-names.py reports new patterns of that kind.
 var siteHosts = []struct {
 	looksLike *regexp.Regexp
 	names     string // the first one is suggested in the message

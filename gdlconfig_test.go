@@ -422,6 +422,61 @@ func TestSiteNames(t *testing.T) {
 	}
 }
 
+func TestGuardRejectsNullOrigin(t *testing.T) {
+	ran := false
+	h := guard(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { ran = true }))
+	r := httptest.NewRequestWithContext(t.Context(), "POST", "http://localhost:8787/api/vote", stringReader(`{}`))
+	r.Header.Set("Origin", "null")
+	r.Header.Set("Content-Type", "application/json")
+	rr := httptest.NewRecorder()
+	h.ServeHTTP(rr, r)
+	if rr.Code != 403 || ran {
+		t.Errorf("POST from an opaque origin should be 403, got %d", rr.Code)
+	}
+}
+
+func TestGuardForbidsFraming(t *testing.T) {
+	h := guard(staticHandler())
+	for _, host := range []string{"localhost", "evil.example.com"} {
+		r := httptest.NewRequestWithContext(t.Context(), "GET", "http://placeholder/", nil)
+		r.Host = host
+		rr := httptest.NewRecorder()
+		h.ServeHTTP(rr, r)
+		if got := rr.Header().Get("X-Frame-Options"); got != "DENY" {
+			t.Errorf("%s: X-Frame-Options = %q", host, got)
+		}
+		if got := rr.Header().Get("Content-Security-Policy"); got != "frame-ancestors 'none'" {
+			t.Errorf("%s: Content-Security-Policy = %q", host, got)
+		}
+	}
+}
+
+func TestZipOnlyFromLoupeItself(t *testing.T) {
+	fetched := 0
+	media := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		fetched++
+		_, _ = w.Write([]byte("x"))
+	}))
+	defer media.Close()
+	newStore()
+	addSource("A", "Alpha", "http://a")
+	if _, err := store.InsertItemIfNew(bg, &Item{ID: "i", SourceID: "A", ImageKey: "1", URL: media.URL + "/1.jpg", Status: "good", AddedAt: now()}); err != nil {
+		t.Fatal(err)
+	}
+	for site, want := range map[string]int{"cross-site": 403, "same-site": 403, "same-origin": 200, "none": 200, "": 200} {
+		fetched = 0
+		r := httptest.NewRequestWithContext(t.Context(), "GET", "/api/selects.zip", nil)
+		if site != "" {
+			r.Header.Set("Sec-Fetch-Site", site)
+		}
+		rr := httptest.NewRecorder()
+		handleSelectsZip(rr, r)
+		if rr.Code != want || (fetched > 0) != (want == 200) {
+			t.Errorf("Sec-Fetch-Site %q: want %d, got %d with %d downloads", site, want, rr.Code, fetched)
+		}
+	}
+}
+
 func TestDocumentedOptionsMatch(t *testing.T) {
 	b, err := os.ReadFile("docs/web-configs.md")
 	if err != nil {

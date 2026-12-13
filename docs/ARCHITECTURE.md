@@ -69,7 +69,9 @@ that shaped them. For what it does and how to run it, see the README.
   section spells this out.
 - **Request guard.** Mutations are POST with a JSON content type; `Origin` must
   match and `Host` must be an IP literal, `localhost`, or listed in
-  `LOUPE_ALLOWED_HOSTS` (DNS-rebinding defence).
+  `LOUPE_ALLOWED_HOSTS` (DNS-rebinding defence). An opaque origin (`null`) does
+  not match. Responses forbid framing, and the zip export, a GET that makes the
+  server download files, refuses requests a browser marks as started elsewhere.
 - **Configs from the web.** gallery-dl's configuration can run programs and reach
   files, so inline and shared configs pass an allowlist of options
   ([web-configs.md](web-configs.md)). It is enforced where a stored config is

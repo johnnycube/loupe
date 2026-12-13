@@ -596,11 +596,27 @@ func hostAllowed(host string, extra map[string]bool) bool {
 	return extra[h]
 }
 
+// originAllowed decides whether a POST's Origin, if the browser sends one, is this
+// server: same as the Host, or itself an allowed host. The latter covers proxies
+// that rewrite Host to the backend's (Vite dev on :5173, a reverse proxy in
+// front) - the page still originates from an address the operator has sanctioned.
+// "null" has no host and is refused: a sandboxed frame or a local file sends it,
+// Loupe's own pages never do.
+func originAllowed(r *http.Request, extra map[string]bool) bool {
+	o := r.Header.Get("Origin")
+	if o == "" {
+		return true
+	}
+	u, err := url.Parse(o)
+	return err == nil && (strings.EqualFold(u.Host, r.Host) || hostAllowed(u.Hostname(), extra))
+}
+
 // guard is the security middleware in front of every route. It blocks
 // DNS-rebinding (foreign Host header) on all requests, and cross-site request
 // forgery on mutations: every POST must carry a JSON content type (an HTML form
 // can't) and, when the browser supplies an Origin, its host must match the
-// request's Host.
+// request's Host. No response may be shown in a frame, where another page could
+// lay itself over Loupe's buttons.
 func guard(next http.Handler) http.Handler {
 	extra := map[string]bool{}
 	for _, h := range strings.Split(env("LOUPE_ALLOWED_HOSTS", ""), ",") {
@@ -609,6 +625,8 @@ func guard(next http.Handler) http.Handler {
 		}
 	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Frame-Options", "DENY")
+		w.Header().Set("Content-Security-Policy", "frame-ancestors 'none'")
 		if !hostAllowed(hostname(r.Host), extra) {
 			writeJSON(w, 403, map[string]any{"error": "host not allowed — set LOUPE_ALLOWED_HOSTS"})
 			return
@@ -618,16 +636,9 @@ func guard(next http.Handler) http.Handler {
 				writeJSON(w, 415, map[string]any{"error": "Content-Type must be application/json"})
 				return
 			}
-			// The Origin must be this server: same as the Host, or itself an
-			// allowed host. The latter covers proxies that rewrite Host to the
-			// backend's (Vite dev on :5173, a reverse proxy in front) — the page
-			// still originates from an address the operator has sanctioned.
-			if o := r.Header.Get("Origin"); o != "" && o != "null" {
-				u, err := url.Parse(o)
-				if err != nil || (!strings.EqualFold(u.Host, r.Host) && !hostAllowed(u.Hostname(), extra)) {
-					writeJSON(w, 403, map[string]any{"error": "cross-origin request rejected"})
-					return
-				}
+			if !originAllowed(r, extra) {
+				writeJSON(w, 403, map[string]any{"error": "cross-origin request rejected"})
+				return
 			}
 		}
 		next.ServeHTTP(w, r)
@@ -1381,7 +1392,26 @@ func handleSelectsTxt(w http.ResponseWriter, r *http.Request) {
 	_, _ = io.WriteString(w, strings.Join(urls, "\n"))
 }
 
+// startedElsewhere reports whether another site's page caused a request, by the
+// header current browsers send to HTTPS and localhost addresses. An address typed
+// or bookmarked ("none") and a client without the header pass: they cannot be told
+// apart from a person.
+func startedElsewhere(r *http.Request) bool {
+	site := r.Header.Get("Sec-Fetch-Site")
+	return site == "cross-site" || site == "same-site"
+}
+
 func handleSelectsZip(w http.ResponseWriter, r *http.Request) {
+	// A GET that makes the server download every keep, so no image tag or link on
+	// another site may trigger it.
+	if startedElsewhere(r) {
+		writeJSON(w, 403, map[string]any{"error": "cross-site request rejected - open the zip from Loupe"})
+		return
+	}
+	writeSelectsZip(w, r)
+}
+
+func writeSelectsZip(w http.ResponseWriter, r *http.Request) {
 	good, err := store.ListGood(r.Context())
 	if err != nil {
 		http.Error(w, "db error", 500)

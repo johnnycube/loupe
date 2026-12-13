@@ -57,6 +57,7 @@ what it does and how it's deployed.
   `webConfig`, config files through `configFilePath`, addresses through
   `checkedSourceURL`, all at run time. Its messages go through `withoutSecrets`. Before adding an option to the allowlist,
   follow its value in gallery-dl's source (docs/web-configs.md says how).
+- A GET must not start work on the server that another site could trigger.
 - `.github/workflows/release.yml` cuts a patch release when the Dockerfile's
   `ARG GALLERY_DL_VERSION=` or `ffmpeg=` pin changes on main and check + Docker
   have passed on that commit, unless unreleased

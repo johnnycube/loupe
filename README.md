@@ -75,7 +75,9 @@ authenticating reverse proxy in front of it.
 What is in place: mutating endpoints are POST-only, require a JSON content
 type, and reject cross-origin requests; a Host-header allowlist blocks DNS
 rebinding (IP literals and `localhost` always pass — set `LOUPE_ALLOWED_HOSTS`
-when serving via a hostname).
+when serving via a hostname); no page may show Loupe in a frame; the zip export
+refuses requests started by another site's page, as far as the browser says so
+(they do for HTTPS and `localhost`).
 
 gallery-dl configs entered in the browser may only contain
 [a list of checked options](docs/web-configs.md): logins, cookies, browser headers,

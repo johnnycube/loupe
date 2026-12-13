@@ -2,11 +2,12 @@
 # Gitea Actions reads .github/workflows/ too, and both forges set github.server_url.
 # Actions are pinned to commit SHAs (the trailing comment is the tag); Renovate
 # keeps the pins current (helpers:pinGitHubActionDigests in renovate.json5).
+# docker.yaml calls this workflow as the gate before it publishes an image from
+# main or a v* tag, so a commit is checked once.
 name: check
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_call:
   schedule:
     - cron: "17 6 * * 1"   # weekly: catches new vulnerabilities in unchanged code
 

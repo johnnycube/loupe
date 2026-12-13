@@ -1,0 +1,51 @@
+/*
+ * The site's palette and corners, light and dark. Light is the room with the light table on: daylight white, film black,
+ * marks in red wax pencil. Dark is the same room with the lamp dimmed and the marks in the yellow of the film's edge
+ * print, which is also the loupe's ring in the app's logo.
+ * The shared stylesheets use the --poc-* names and nothing else. shared/check.sh compares the accent with the
+ * --primary-* values and measures the contrast of every text.
+ */
+:root {
+  --poc-page: #f3f6f6; /* behind everything */
+  --poc-inset: #e7ecec; /* set-in blocks, hover */
+  --poc-raised: #fbfcfc; /* buttons on code */
+  --poc-line: #c4cdce; /* hairlines */
+  --poc-ink: #141b1d; /* text */
+  --poc-muted: #4f5c60; /* captions and labels */
+  --poc-accent: #b01530; /* links and the main button */
+  --primary-hue: 350deg;
+  --primary-saturation: 79%;
+  --primary-lightness: 43%;
+  --poc-accent-strong: #860f24; /* the main button under the pointer */
+  --poc-on-accent: #ffffff; /* text on the accent */
+  --poc-focus: #0f5f9e; /* the focus outline */
+  --poc-radius: 0.375rem;
+
+  /* The light table of the home page. */
+  --table: #ffffff;
+  --table-edge: #c4cdce;
+  --table-ink: #141b1d;
+  --table-muted: #5b686c;
+  --table-hover: #e7ecec;
+  --table-focus: #0f5f9e;
+}
+.dark {
+  --poc-page: #131a1d;
+  --poc-inset: #1b2428;
+  --poc-raised: #273338;
+  --poc-line: #35434a;
+  --poc-ink: #e2e9ea;
+  --poc-muted: #9db0b6;
+  --poc-accent: #f0be55;
+  --primary-hue: 41deg;
+  --primary-saturation: 84%;
+  --primary-lightness: 71%;
+  --poc-accent-strong: #f7d58f;
+  --poc-on-accent: #2a1e05;
+  --poc-focus: #8fc7f0;
+
+  --table: #bccac9;
+  --table-edge: #bccac9;
+  --table-muted: #48565a;
+  --table-hover: #a9b9b8;
+}

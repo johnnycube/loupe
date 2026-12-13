@@ -1,0 +1,5 @@
+{{- /* The pages below this one with their descriptions, as a Markdown definition list: {{% pages %}}. */ -}}
+{{- range .Page.RegularPages.ByWeight }}
+[{{ .Title }}](/docs/{{ .File.ContentBaseName }})
+: {{ .Description }}
+{{ end -}}

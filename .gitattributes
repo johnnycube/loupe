@@ -2,3 +2,9 @@
 *.sh text eol=lf
 *.bat text eol=crlf
 *.{png,jpg,jpeg,gif,webp,ico,icns,pdf,woff,woff2,ttf,otf,jar,keystore,zip,gz,tgz,7z,mp3,mp4,wav,ogg,so,dylib,dll,exe,bin} binary
+
+# The website (site/): the theme and the search library are copies of other projects' files.
+site/_vendor/** linguist-vendored -text
+site/shared/assets/vendor/** linguist-vendored -text
+site/static/fonts/*.txt -text
+site/versions/** linguist-documentation

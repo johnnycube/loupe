@@ -1,0 +1,125 @@
+# Site configuration of https://loupe.johanneskueber.com. Build: `hugo --minify` in this directory, check: shared/check.sh.
+
+baseURL: https://loupe.johanneskueber.com/
+locale: en
+title: loupe
+enableRobotsTXT: true
+enableGitInfo: false
+disableKinds: [taxonomy, term, rss]
+
+# versions:begin (written by shared/versions.py, do not edit)
+defaultContentVersion: v2.0 # the latest release, at the root of the site
+versions:
+  v2.0: { weight: 1 }
+  v1.0: { weight: 2 }
+  next: { weight: 1000 }
+# versions:end
+
+outputs:
+  home: [html, llms]
+  section: [html, markdown]
+  page: [html, markdown]
+
+module:
+  # Hextra v0.13.0, commit adf732f8d97cb8e149d4aba232a449d41cd9e38c. Pinned in go.mod and go.sum, vendored in _vendor/,
+  # so a build needs no network.
+  imports:
+    - path: github.com/imfing/hextra
+  mounts:
+    # version-mounts:begin (written by shared/versions.py, do not edit)
+    - { source: content, target: content, files: ["! releases/**", "! versions.md"], sites: { matrix: { versions: [next] } } }
+    - { source: versions/v2.0/content, target: content, sites: { matrix: { versions: [v2.0] } } }
+    - { source: content/versions.md, target: content/versions.md, sites: { matrix: { versions: [v2.0] } } }
+    - { source: versions/v1.0/content, target: content, files: ["! _index.md"], sites: { matrix: { versions: [v1.0] } } }
+    - { source: shared/version-home, target: content, sites: { matrix: { versions: [v1.0] } } }
+    # version-mounts:end
+    # shared/ is what every docs site has (shared/README.md). The site's own files win over it, so the order matters: of
+    # two mounts Hugo takes the first for layouts and the last for assets.
+    - { source: layouts, target: layouts }
+    - { source: shared/layouts, target: layouts }
+    - { source: shared/assets, target: assets }
+    - { source: assets, target: assets }
+    - { source: static, target: static }
+    - { source: shared/licenses, target: static/licenses }
+    - { source: shared/assets/vendor/flexsearch/LICENSE, target: static/licenses/flexsearch-Apache-2.0.txt }
+    - { source: versions/versions.json, target: data/versions.json }
+    - { source: ../LICENSE, target: static/licenses/LICENSE.txt }
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+menu:
+  main:
+    - { name: Docs, pageRef: /docs, weight: 1 }
+    - { name: Search, weight: 8, params: { type: search } }
+    - { name: GitHub, weight: 9, url: "https://github.com/johnnycube/loupe", params: { icon: github } }
+  footer:
+    - { name: Docs, pageRef: /docs, weight: 1 }
+    - { name: Versions, pageRef: /versions, weight: 2 }
+    - { name: Source on GitHub, url: "https://github.com/johnnycube/loupe", weight: 3 }
+    - { name: Licences, pageRef: /licences, weight: 4 }
+
+params:
+  # Meta description of the home page and the project's description in the structured data: 80 to 160 characters.
+  description: loupe is a self-hosted web app that polls image galleries through gallery-dl and shows you only the new pictures, one at a time, to keep or pass.
+  repoURL: https://github.com/johnnycube/loupe
+  # The notes of a release, with {version} for 1.2.3; linked from /versions/.
+  releaseURL: https://github.com/johnnycube/loupe/releases/tag/v{version}
+  imprintURL: https://johanneskueber.com/imprint/
+  author: { name: Johannes Küber, url: "https://johanneskueber.com/" }
+
+  seo: # documented in shared/layouts/_partials/docs/seo.html and social-image.html
+    homeTitle: loupe – a self-hosted watcher for image galleries
+    type: SoftwareApplication
+    # One or two paragraphs for /llms.txt: what it is, for whom, what it needs. Facts only.
+    summary: |
+      loupe is a self-hosted web app for people who follow image galleries: artist pages, tag searches, albums, subreddits.
+      It polls every gallery address you give it through gallery-dl and shows the pictures you have not decided on yet, one
+      at a time. You keep or pass each one with a swipe, a button or an arrow key. A decision is stored and the picture does
+      not come back. Kept pictures can be exported as a list of addresses or as a ZIP.
+
+      It is one Go binary with the web interface inside, or a container image for linux/amd64 that also contains gallery-dl.
+      It stores addresses, titles and decisions in SQLite, PostgreSQL or MySQL/MariaDB, never the pictures. It has no login
+      of its own, and whoever reaches its port can read the logins stored in it and change everything: run it on localhost or
+      a VPN, or behind a reverse proxy that asks for a login.
+    software:
+      codeRepository: https://github.com/johnnycube/loupe
+      license: https://spdx.org/licenses/AGPL-3.0-only.html
+      applicationCategory: MultimediaApplication
+      operatingSystem: Linux, Docker
+      programmingLanguage: Go
+    cardTitle: Watches image galleries. Shows you only what is new.
+    card: { base: og/card.png, font: og/title.ttf, color: "#141b1d", x: 72, y: 64, size: 62 }
+
+  navbar:
+    displayTitle: true
+    displayLogo: true
+    logo: { path: favicon.svg, width: 24, height: 24 }
+  page:
+    width: normal
+    contextMenu: { enable: false } # its menu links to outside chat services
+  theme:
+    default: system
+    displayToggle: true
+  footer:
+    enable: true
+    displayCopyright: false
+    displayPoweredBy: false
+    text: loupe is licensed under the [AGPL-3.0](/licenses/LICENSE.txt).
+  search:
+    enable: true
+    type: flexsearch
+    flexsearch: { version: "0.8.143", js: vendor/flexsearch/flexsearch.bundle.min.js, index: content, tokenize: forward }
+  icons:
+    remote: { enable: false } # would be downloaded during the build
+  externalLinkDecoration: true
+  editURL: { enable: false }
+  displayUpdatedDate: false
+  highlight:
+    copy: { enable: true, display: always }
+  imageZoom: { enable: false }
+  comments: { enable: false }

@@ -7,10 +7,8 @@
 #              other branches build for validation but never publish. Published
 #              images are signed by digest with cosign (keyless, Sigstore).
 #
-# A release tag arrives either by push (a manual release) or as a
-# workflow_dispatch on the tag ref from release.yml (an automated patch release;
-# its GITHUB_TOKEN push cannot trigger this workflow). Both runs see
-# github.ref = refs/tags/vX.Y.Z, so they build, tag and sign the image the same way.
+# A release tag arrives by push, from a maintainer or from release.yml (an
+# automated patch release, pushed with the release bot's deploy key).
 #
 # Publishing needs no configured secrets — the workflow authenticates to ghcr.io
 # with the built-in GITHUB_TOKEN via the `packages: write` permission, and the
@@ -40,15 +38,17 @@ env:
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
-  # Gate: nothing is published unless the full check passes.
-  check:
+  # Gate: nothing is published unless the full check passes. Not named "check":
+  # it is skipped on pull requests, and a skipped job of that name would count
+  # for the required check.
+  gate:
     if: github.event_name != 'pull_request'
     uses: ./.github/workflows/check.yml # zizmor: ignore[self-repository] -- the documented relative form
 
   build:
-    needs: check
-    # check is skipped on pull requests; everywhere else it has to be green.
-    if: ${{ !cancelled() && (github.event_name == 'pull_request' || needs.check.result == 'success') }}
+    needs: gate
+    # gate is skipped on pull requests; everywhere else it has to be green.
+    if: ${{ !cancelled() && (github.event_name == 'pull_request' || needs.gate.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

@@ -53,7 +53,8 @@ regenerates CHANGELOG.md. A pushed tag makes `docker.yaml` build, push and sign
   main (Renovate commits these as `fix(deps)`) and both `check` and `Docker`
   have passed on that commit, `.github/workflows/release.yml` cuts the next
   patch release of it the same way, signing the commit and tag with
-  gitsign (keyless) and dispatching the image build. It compares the pins with
+  gitsign (keyless) and pushing both with the release bot's deploy key (secret
+  `RELEASE_BOT_KEY` of the `release-bot` environment). It compares the pins with
   the latest tag, so a manual release that already includes the bump makes it
   a no-op. It skips (with a notice on the run) while main has unreleased `feat`
   or breaking commits: those need a manual minor/major release.

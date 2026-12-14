@@ -30,11 +30,8 @@
   automerge: true,
   // ... but always through a PR, so the CI workflows run first.
   automergeType: 'pr',
-  // Renovate performs the merge itself once it sees the branch status is green.
-  // `ignoreTests` stays at its default (false), so a pending or failing check
-  // blocks the merge — i.e. "automerge only what passes CI" — and this holds
-  // without requiring branch protection to be configured.
-  platformAutomerge: false,
+  // GitHub merges once the checks main requires are green ("automerge only what
+  // passes CI"); the list is kept in tofu, in the homelab repository.
 
   packageRules: [
     {

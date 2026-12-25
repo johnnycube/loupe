@@ -50,7 +50,7 @@ FROM python:3.15.3-alpine3.24@sha256:8dd93c7c85ffa0a934cdbc771f47a0ed90866abb0a0
 # release (.github/workflows/release.yml), which reads both pins from this
 # file: keep the `ARG GALLERY_DL_VERSION=` and `ffmpeg=` forms.
 # renovate: datasource=pypi depName=gallery-dl
-ARG GALLERY_DL_VERSION=1.32.22
+ARG GALLERY_DL_VERSION=1.32.23
 RUN apk add --no-cache ffmpeg=8.1.4-r0 ca-certificates=20261020-r0 \
     && pip install --no-cache-dir "gallery-dl==${GALLERY_DL_VERSION}" \
     && adduser -D -h /app loupe

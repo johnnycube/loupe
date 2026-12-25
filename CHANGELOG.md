@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here.
 Format: Keep a Changelog. Versioning: Semantic Versioning.
+## [2.0.1] - 2026-12-25
+
+### Fixed
+- Update dependency gallery-dl to v1.32.23 (#198) (deps)
+
+### Documentation
+- Add the website with the documentation for 1.0 and 2.0
+- Show the website's own error page
+
+### CI
+- Run the check once per commit
+- Build, check and deploy the website
+- Push patch releases with the release bot's deploy key
 ## [2.0.0] - 2026-12-13
 
 ### Fixed

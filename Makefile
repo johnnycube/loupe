@@ -25,7 +25,7 @@ GITLEAKS_VERSION ?= v8.30.1
 # renovate: datasource=go depName=github.com/fleetlint/fleetlint
 FLEETLINT_VERSION ?= v0.11.1
 # renovate: datasource=go depName=github.com/sqlc-dev/sqlc
-SQLC_VERSION ?= v1.31.1
+SQLC_VERSION ?= v1.32.0
 
 # load-env runs a recipe with .env sourced if it exists (dev LOUPE_DB_DRIVER/DSN).
 load-env = if [ -f .env ]; then set -a; . ./.env; set +a; fi;

@@ -9,7 +9,7 @@ ignore ./frontend/node_modules
 
 require (
 	github.com/go-sql-driver/mysql v1.11.0
-	github.com/jackc/pgx/v5 v5.14.0
+	github.com/jackc/pgx/v5 v5.14.1
 	github.com/pressly/goose/v3 v3.30.2
 	modernc.org/sqlite v1.64.0
 )
